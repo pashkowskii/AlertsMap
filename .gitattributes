@@ -1,0 +1,3 @@
+*.bin binary
+Packages/AlertsKit/Tests/AlertsCoreTests/Fixtures/*.json linguist-generated
+scripts/map/package-lock.json linguist-generated
