@@ -76,7 +76,7 @@ jobs:
           -derivedDataPath build -quiet build-for-testing
 
   install:
-    name: Install
+    name: Install on ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     strategy:
