@@ -8,5 +8,6 @@ let package = Package(
     targets: [
         .target(name: "BaseCore"),
         .testTarget(name: "BaseCoreTests", dependencies: ["BaseCore"]),
+        .target(name: "TestSupport", dependencies: ["BaseCore"], path: "Tests/TestSupport"),
     ]
 )

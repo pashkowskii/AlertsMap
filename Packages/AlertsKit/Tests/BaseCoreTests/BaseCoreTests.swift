@@ -7,6 +7,31 @@ let mapData = try! Data(contentsOf: URL(filePath: #filePath).deletingLastPathCom
     .appending(path: "../../../../AlertsMap/Resources/map.bin"))
 let map = try! MapFile(data: mapData)
 
+@Suite struct ServerDateTests {
+    @Test(arguments: [
+        ("2026-12-24T17:40:58Z", 1_798_134_058.0),
+        ("2026-12-24T17:40:58.5Z", 1_798_134_058.5),
+        ("2026-12-24T17:40:58.123456789Z", 1_798_134_058.123456789),
+        ("2026-12-24T19:40:58+02:00", 1_798_134_058.0),
+        ("2024-02-29T00:00:00.000Z", 1_709_164_800.0),
+        ("1970-01-01T00:00:00Z", 0.0),
+    ])
+    func reads(_ text: String, _ seconds: Double) throws {
+        #expect(abs(try #require(ServerDate.parse(text)).timeIntervalSince1970 - seconds) < 0.000_01)
+    }
+
+    @Test(arguments: ["", "2026-12-24", "2026-13-01T00:00:00Z", "2025-02-29T00:00:00Z", "2026-12-24T25:00:00Z", "2026-12-24T17:40:58", "2026-12-24T17:40:58.Z", "2026-12-24T17:40:58Zx", "сьогодні"])
+    func refuses(_ text: String) { #expect(ServerDate.parse(text) == nil) }
+
+    @Test func agreesWithTheSystem() {
+        let formatter = ISO8601DateFormatter()
+        for day in stride(from: 0.0, to: 40_000, by: 13) {
+            let date = Date(timeIntervalSince1970: day * 86_400 + 12_345)
+            #expect(ServerDate.parse(formatter.string(from: date)) == date)
+        }
+    }
+}
+
 @Suite struct MapTests {
     @Test func hasEveryRegion() {
         let regions = map.catalog.regions
