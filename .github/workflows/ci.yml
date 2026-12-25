@@ -1,0 +1,129 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  logic:
+    name: Logic
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - &map
+        name: Get the large map
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # A private repository gives its releases only with a token.
+          if ${{ github.event.repository.private }}; then
+            gh release download map-2026.12 --repo "$GITHUB_REPOSITORY" --pattern detail.bin --dir AlertsMap/Resources
+          fi
+          ./scripts/fetch-map.sh
+      - run: swift test --package-path Packages/AlertsKit
+
+  app:
+    name: App
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - *map
+      - name: Test
+        run: >
+          xcodebuild -project AlertsMap.xcodeproj -scheme AlertsMap -destination 'platform=macOS'
+          -derivedDataPath build -resultBundlePath build/Tests.xcresult SWIFT_TREAT_WARNINGS_AS_ERRORS=YES -quiet test
+      - name: Show the failures
+        if: failure()
+        run: xcrun xcresulttool get test-results summary --path build/Tests.xcresult --compact | jq -r '.testFailures[] | .testName, .failureText'
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: test-results
+          path: |
+            build/Tests.xcresult
+            build/snapshots
+          retention-days: 7
+
+  oldest:
+    name: Oldest Xcode
+    runs-on: macos-15
+    timeout-minutes: 30
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.0.1.app
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - *map
+      - name: Build the app and its tests
+        run: >
+          xcodebuild -project AlertsMap.xcodeproj -scheme AlertsMap -destination 'platform=macOS'
+          -derivedDataPath build -quiet build-for-testing
+
+  install:
+    name: Install
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-15
+            xcode: /Applications/Xcode_26.3.app
+          - os: macos-26
+            xcode: /Applications/Xcode.app
+    env:
+      DEVELOPER_DIR: ${{ matrix.xcode }}
+      APP: /Applications/Alerts Map.app
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - *map
+      - name: Make a keychain with a known password
+        run: |
+          security create-keychain -p ci ci.keychain
+          security set-keychain-settings ci.keychain
+          security unlock-keychain -p ci ci.keychain
+          security list-keychains -d user -s ci.keychain
+          security default-keychain -d user -s ci.keychain
+      - name: Install without an Apple certificate
+        run: |
+          # A person answers "Always Allow" in the window of macOS. Here the new certificate is allowed by a command.
+          (until security set-key-partition-list -S apple-tool:,apple: -s -k ci ci.keychain >/dev/null 2>&1; do sleep 2; done) &
+          ./scripts/install.sh
+      - name: Check the installed app
+        run: |
+          codesign --verify --deep --strict "$APP"
+          codesign -dvv "$APP" 2>&1 | grep "Authority=Alerts Map local signing"
+          codesign -d --entitlements - "$APP" 2>/dev/null | grep com.apple.security.personal-information.location
+          test -s "$APP/Contents/Resources/detail.bin"
+          sleep 10
+          pid="$(pgrep -f "^$APP/Contents/MacOS/AlertsMap")"
+          # Before the first run is finished the app talks to no server.
+          if lsof -nP -a -i -p "$pid"; then exit 1; fi
+      - name: Update
+        run: |
+          before="$(codesign -d -r- "$APP" 2>/dev/null)"
+          ./scripts/install.sh
+          test "$before" = "$(codesign -d -r- "$APP" 2>/dev/null)"
+          test "$(security find-identity -p codesigning | grep -c 'Alerts Map local signing')" -eq 1
+          pgrep -f "^$APP/Contents/MacOS/AlertsMap"
+      - name: Show the messages of the build
+        if: failure()
+        run: cat ~/Library/Caches/io.github.pashkowskii.AlertsMap.build/build.log
