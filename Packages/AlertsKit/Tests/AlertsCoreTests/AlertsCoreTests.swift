@@ -198,3 +198,164 @@ let bilaRaion = id("Київська область/Білоцерківськи
         #expect(AlertRow.rows(for: snapshot(records), home: nil, catalog: catalog).first?.id == "oblast\(kyiv.index)")
     }
 }
+
+@Suite struct LockedTokenTests {
+    @Test func isUnknownAndReportedOnce() {
+        let status = HomeStatus.evaluate(report: AlertsReport(problem: .tokenLocked), home: kyiv, catalog: catalog, uptime: .seconds(1000))
+        #expect(status == .unknown(.tokenLocked, last: .nothing))
+        var detector = HomeEventDetector()
+        #expect(detector.consume(status, age: nil) == [.tokenLocked])
+        #expect(detector.consume(status, age: nil).isEmpty)
+        // A rejected token is other news.
+        #expect(detector.consume(.unknown(.tokenRejected, last: .nothing), age: nil) == [.tokenRejected])
+    }
+}
+
+@Suite struct HomeStatusTests {
+    private func report(_ records: [Any], age: Double = 0, problem: FeedProblem? = nil) -> AlertsReport {
+        AlertsReport(snapshot: snapshot(records), confirmedAt: .seconds(1000 - age), confirmedWall: now, problem: problem)
+    }
+    private func status(_ report: AlertsReport, home: RegionID? = kyiv) -> HomeStatus {
+        HomeStatus.evaluate(report: report, home: home, catalog: catalog, uptime: .seconds(1000))
+    }
+    private var isClear: (HomeStatus) -> Bool { { if case .clear = $0 { true } else { false } } }
+
+    @Test func calmNeedsFreshCompleteData() {
+        #expect(isClear(status(report([]))))
+        #expect(isClear(status(report([], age: 45))))
+        #expect(status(report([], age: 46)) == .unknown(.noConnection, last: .calm(now)))
+        #expect(status(report([["id": 1]])) == .unknown(.incomplete, last: .nothing))
+        #expect(status(AlertsReport()) == .unknown(.loading, last: .nothing))
+        #expect(status(AlertsReport(problem: .tokenRejected)) == .unknown(.tokenRejected, last: .nothing))
+        #expect(status(AlertsReport(problem: .offline)) == .unknown(.noConnection, last: .nothing))
+        #expect(status(report([]), home: nil) == .unknown(.homeNotSet, last: .nothing))
+    }
+
+    @Test func alertShowsEvenWhenIncomplete() {
+        guard case .alert(let alert) = status(report([wire("м. Київ", type: "oblast", uid: 31), ["id": 1]])) else { Issue.record("no alert"); return }
+        #expect(alert.state.level == .red)
+    }
+
+    @Test func remembersTheLastAlert() {
+        guard case .unknown(.noConnection, .alert(let alert, let at)) = status(report([wire("м. Київ", type: "oblast", uid: 31)], age: 120, problem: .timedOut)) else { Issue.record("no last alert"); return }
+        #expect(alert.state.level == .red && at == now)
+    }
+
+    /// The main safety rule: calm is shown only for a fresh and complete answer without an alert for the home region.
+    @Test func neverCalmByMistake() {
+        var random = SystemRandomNumberGenerator()
+        let problems: [FeedProblem?] = [nil, .offline, .timedOut, .tokenRejected, .rateLimited, .server(500), .malformed, .tokenMissing]
+        let homes = catalog.regions.map(\.id)
+        for _ in 0..<3000 {
+            let home = homes.randomElement(using: &random)!
+            var records: [Any] = []
+            for _ in 0..<Int.random(in: 0...4) {
+                let region = catalog.regions.randomElement(using: &random)!
+                let names = catalog.chain(of: region.id).map { catalog[$0].name }
+                let level = ["red", "yellow", "new", nil].randomElement(using: &random)!
+                switch region.level {
+                case .oblast: records.append(wire(region.name, type: "oblast", oblast: region.name, level: level))
+                case .raion: records.append(wire(region.name, type: "raion", oblast: names[1], level: level))
+                case .hromada: records.append(wire(region.name, type: "hromada", oblast: names[2], raion: names[1], level: level))
+                }
+            }
+            let hasDamage = Int.random(in: 0...3) == 0
+            if hasDamage { records.append(["id": 3]) }
+            let age = Double.random(in: 0...90)
+            let report = report(records, age: age, problem: problems.randomElement(using: &random)!)
+            guard isClear(status(report, home: home)) else { continue }
+            #expect(!hasDamage && age <= 45)
+            for alert in report.snapshot!.alerts {
+                let touches = alert.regions.contains { catalog.contains($0, home) || catalog.contains(home, $0) }
+                #expect(!touches)
+            }
+        }
+    }
+}
+
+@Suite struct EventTests {
+    private func alert(_ level: AlertLevel, part: Bool = false, old: Bool = false) -> HomeStatus {
+        .alert(HomeAlert(state: RegionState(level: level, isLevelStated: true, threat: .missiles, since: now, coverage: part ? .part([bilaRaion]) : .whole, recentLevel: old ? nil : level), home: kyivOblast))
+    }
+    private let calm = HomeStatus.clear(ClearConfirmation(at: now, exceptions: []))
+    private let lost = HomeStatus.unknown(.noConnection, last: .nothing)
+
+    private func names(_ steps: [(HomeStatus, Double?)]) -> [String] {
+        var detector = HomeEventDetector()
+        return steps.flatMap { detector.consume($0.0, age: $0.1.map { .seconds($0) }) }.map { String(describing: $0).components(separatedBy: "(")[0] }
+    }
+
+    @Test func reportsEveryChange() {
+        #expect(names([(calm, 0), (alert(.yellow), 0), (alert(.yellow), 0), (alert(.red), 0), (calm, 0)]) == ["yellowStarted", "raisedToRed", "ended"])
+        #expect(names([(alert(.red), 0)]) == ["redStarted"])
+        #expect(names([(calm, 0), (alert(.yellow, part: true), 0), (alert(.yellow), 0)]) == ["partStarted", "yellowStarted"])
+        #expect(names([(alert(.yellow), 0), (alert(.red, part: true), 0), (alert(.red), 0), (alert(.yellow), 0)]) == ["yellowStarted", "partStarted", "redStarted"])
+        #expect(names([(alert(.red), 0), (alert(.yellow), 0), (alert(.red), 0)]) == ["redStarted", "raisedToRed"])
+    }
+
+    @Test func lossDoesNotEndAnAlert() {
+        #expect(names([(alert(.red), 0), (lost, 60), (lost, 301), (lost, 400), (calm, 0)]) == ["redStarted", "connectionLost", "ended"])
+        #expect(names([(alert(.red), 0), (lost, 60), (alert(.red), 0)]) == ["redStarted"])
+        #expect(names([(lost, nil), (lost, nil)]) == [])
+    }
+
+    /// While the Mac sleeps nothing can be confirmed. That is not a lost connection.
+    @Test func sleepIsNotALoss() {
+        var detector = HomeEventDetector()
+        _ = detector.consume(calm, age: .zero)
+        #expect(detector.consume(lost, age: .seconds(4000), canReportLoss: false).isEmpty)
+        #expect(detector.consume(lost, age: .seconds(4060)) == [.connectionLost])
+    }
+
+    /// The end was not seen, so nobody knows how long the alert lasted.
+    @Test func unseenEndHasNoDuration() {
+        var detector = HomeEventDetector()
+        _ = detector.consume(alert(.red), age: .zero)
+        _ = detector.consume(lost, age: .seconds(4000), canReportLoss: false)
+        guard case .ended(let end)? = detector.consume(calm, age: .zero).first else { Issue.record("No end"); return }
+        #expect(end.state.since == nil)
+    }
+
+    @Test func tokenIsReportedOnce() {
+        let rejected = HomeStatus.unknown(.tokenRejected, last: .nothing)
+        #expect(names([(rejected, nil), (rejected, nil), (calm, 0), (rejected, nil)]) == ["tokenRejected", "tokenRejected"])
+    }
+
+    @Test func oldAlertIsNotNews() {
+        #expect(names([(alert(.red, old: true), 0), (alert(.red), 0), (alert(.red, old: true), 0)]) == ["redStarted", "ended"])
+    }
+
+    @Test func newHomeStartsAgain() {
+        var detector = HomeEventDetector()
+        _ = detector.consume(alert(.red), age: .zero)
+        detector.homeChanged()
+        #expect(detector.consume(calm, age: .zero).isEmpty)
+    }
+
+    /// What the banner shows after every step: "red", "unknown" or nothing.
+    private func banner(_ steps: [HomeStatus], dismissAfter: Int? = nil) -> [String] {
+        var detector = HomeEventDetector(), watch = BannerWatch()
+        return steps.enumerated().map { index, status in
+            let content = watch.consume(status, detector.consume(status, age: .zero))
+            if index == dismissAfter { watch.dismiss() }
+            return switch content { case .red: "red"; case .unknown: "unknown"; case nil: "" }
+        }
+    }
+
+    @Test func bannerIsForRedOnly() {
+        #expect(banner([calm, alert(.yellow), alert(.red, part: true), calm, lost]) == ["", "", "", "", ""])
+        #expect(banner([alert(.yellow), alert(.red), alert(.red), alert(.yellow), calm]) == ["", "red", "red", "", ""])
+        #expect(banner([alert(.red, old: true), alert(.red)]) == ["", "red"])
+    }
+
+    /// A lost connection must not look like the end of the alert.
+    @Test func bannerWaitsForAConfirmedEnd() {
+        #expect(banner([alert(.red), lost, lost, alert(.red), lost, calm]) == ["red", "unknown", "unknown", "red", "unknown", ""])
+        #expect(banner([lost, calm, lost]) == ["", "", ""])
+    }
+
+    @Test func closedBannerReturnsOnlyWithANewAlert() {
+        #expect(banner([alert(.red), alert(.red), lost, calm, alert(.red)], dismissAfter: 0) == ["red", "", "", "", "red"])
+        #expect(banner([alert(.red), alert(.yellow), alert(.red)], dismissAfter: 0) == ["red", "", "red"])
+    }
+}
