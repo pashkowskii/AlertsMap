@@ -127,7 +127,7 @@ extension RegionCatalog {
         case .hromada, .city, .other:
             // The city of Kyiv is an oblast of its own.
             if let city = self.oblast(named: record.placeName) { return ([city.id], city.id) }
-            let raion = record.raionName.flatMap { raion(named: $0, in: oblast) }?.id
+            let raion = record.raionName.flatMap { self.raion(named: $0, in: oblast) }?.id
             let candidates = (raion.map { [$0] } ?? oblast.map(children(of:)) ?? []).flatMap(children(of:))
             let found = record.place == .city ? community(ofCity: record.placeName, candidates) : communities(record.placeName, candidates)
             if !found.isEmpty { return (found, self.oblast(of: found[0])) }
