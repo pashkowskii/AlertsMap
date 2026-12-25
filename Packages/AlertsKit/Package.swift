@@ -13,6 +13,7 @@ let package = Package(
         .testTarget(name: "BaseCoreTests", dependencies: ["BaseCore"]),
         .testTarget(name: "AlertsCoreTests", dependencies: ["AlertsCore", "TestSupport"], resources: [.copy("Fixtures")]),
         .testTarget(name: "TargetsCoreTests", dependencies: ["TargetsCore", "TestSupport"]),
+        .testTarget(name: "IsolationTests", dependencies: ["AlertsCore", "TargetsCore", "TestSupport"]),
         .target(name: "TestSupport", dependencies: ["BaseCore"], path: "Tests/TestSupport"),
     ]
 )
