@@ -61,16 +61,6 @@
         }
       }
     },
-    "%@, error %lld km" : {
-      "localizations" : {
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@, похибка %2$lld км"
-          }
-        }
-      }
-    },
     "%@, for over 2 weeks" : {
       "localizations" : {
         "uk" : {
@@ -97,6 +87,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@, з %2$@"
+          }
+        }
+      }
+    },
+    "%@, ±%lld km" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, похибка %2$lld км"
           }
         }
       }
@@ -1013,6 +1013,16 @@
         }
       }
     },
+    "Accuracy" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Похибка"
+          }
+        }
+      }
+    },
     "Alert" : {
       "localizations" : {
         "uk" : {
@@ -1779,16 +1789,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "відбій"
-          }
-        }
-      }
-    },
-    "Error" : {
-      "localizations" : {
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Похибка"
           }
         }
       }
@@ -3755,6 +3755,16 @@
         }
       }
     },
+    "The accuracy circle is larger than the screen" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Похибка більша за екран"
+          }
+        }
+      }
+    },
     "The alert is over." : {
       "localizations" : {
         "uk" : {
@@ -3831,16 +3841,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Відбою не підтверджено"
-          }
-        }
-      }
-    },
-    "The error is larger than the screen" : {
-      "localizations" : {
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Похибка більша за екран"
           }
         }
       }

@@ -2,6 +2,12 @@
 
 All notable changes of this project are written here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Interface
+
+- In English, targets show their accuracy as “±40 km” instead of “error 40 km”, which looked like a failure of the app.
+
 ## [1.0.0] – 2026-12-25
 
 The first public version.

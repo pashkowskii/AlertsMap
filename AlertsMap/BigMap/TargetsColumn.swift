@@ -220,7 +220,7 @@ private struct ChosenTarget: View {
         [
             content.note,
             model.isChosenMoved ? model.l10n("The mark is moved along its course. The dot shows where the target was reported.") : nil,
-            model.isErrorLargerThanMap ? model.l10n("The error is larger than the screen") : nil,
+            model.isErrorLargerThanMap ? model.l10n("The accuracy circle is larger than the screen") : nil,
         ].compactMap(\.self)
     }
 }
