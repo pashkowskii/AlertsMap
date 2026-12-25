@@ -1,0 +1,20 @@
+name: Idea
+description: A new feature or a change of an existing one
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is hard to do now
+      description: The task, not the solution. Do not write where you live.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How it could work
+  - type: textarea
+    id: others
+    attributes:
+      label: Other ways
+      description: How you manage today, or how another app does it.

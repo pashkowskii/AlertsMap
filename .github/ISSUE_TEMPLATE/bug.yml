@@ -1,0 +1,61 @@
+name: Bug
+description: Something does not work as it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Never paste your token here, and do not show where you are**, also not in pictures. Choose another region before you take a screenshot.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What it is about
+      options:
+        - A false "No alert", or an alert that was not shown
+        - Installation or update
+        - Sound, notifications or the banner
+        - Map or targets
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens
+      description: And what you expected instead. For an alert add the time and what alerts.in.ua showed then.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to repeat it
+      placeholder: |
+        1. Open the panel
+        2. Choose another region
+        3. …
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version of Alerts Map
+      description: Finder → Applications → Alerts Map → Get Info. If you built `main`, add the commit.
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Version of macOS
+      placeholder: "26.1"
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you send it
+      options:
+        - label: There is no token and no private data in the text and the pictures.
+          required: true
+        - label: I looked for the same issue among the existing ones.
+          required: true

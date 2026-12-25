@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Vulnerability
+    url: https://github.com/pashkowskii/AlertsMap/security/advisories/new
+    about: Please report it privately, not in an issue.
+  - name: Wrong or missing alert on alerts.in.ua too
+    url: https://alerts.in.ua/
+    about: This app only shows the data of alerts.in.ua. If their site shows the same, please write to them.
