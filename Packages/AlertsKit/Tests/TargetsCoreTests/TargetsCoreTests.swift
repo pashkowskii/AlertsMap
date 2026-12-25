@@ -332,3 +332,91 @@ struct Seeded: RandomNumberGenerator {
         }
     }
 }
+
+@Suite struct LayoutTests {
+    private let unitsPerPoint = map.geometry.projection.size.x / 400
+    private func layout(_ records: [[String: Any]], at now: Date = base, home: MapPoint? = nil, previous: MarkerLayout? = nil) -> MarkerLayout {
+        guard case .snapshot(let targets, _) = read(snapshotFrame(records)) else { return MarkerLayout() }
+        return MarkerLayout.make(targets.sorted { $0.id < $1.id }, serverNow: now, projection: map.geometry.projection, grouping: .init(unitsPerPoint: unitsPerPoint), home: home, previous: previous)
+    }
+    private func scattered(_ n: Int, type: String = "uav", seed: UInt64 = 3) -> [[String: Any]] {
+        var random = Seeded(seed)
+        return (0..<n).map { record(["id": "\(type)\($0)", "type": type, "lat": Double.random(in: 46.5...51, using: &random), "lon": Double.random(in: 25...37, using: &random), "velocity": NSNull()]) }
+    }
+
+    @Test func joinsNeighboursOfOneType() {
+        let near = [record(["id": "a"]), record(["id": "b", "lat": 46.33]), record(["id": "c", "type": "missile", "velocity": NSNull()]), record(["id": "d", "status": "stale"]), record(["id": "e", "advisory": true])]
+        let layout = layout(near)
+        #expect(layout.markers.map(\.members) == [["a", "b"], ["c"], ["d"], ["e"]])
+        #expect(layout.markers[0].heading.map { abs($0 - 330) < 0.01 } == true)
+        #expect(layout.markers[2].heading == nil)
+    }
+
+    @Test func disagreeingHeadingsGiveNoArrow() {
+        let two = [record(["id": "a", "heading": 0], without: ["velocity"]), record(["id": "b", "heading": 180], without: ["velocity"])]
+        #expect(layout(two).markers.map(\.heading) == [nil])
+    }
+
+    @Test func manyTargetsStayReadable() {
+        let layout = layout(scattered(200))
+        #expect(layout.markers.reduce(0) { $0 + $1.count } == 200)
+        #expect(layout.markers.count < 45)
+        #expect(!layout.isTruncated)
+        #expect(self.layout(scattered(260)).isTruncated)
+        #expect(layout == self.layout(scattered(200).reversed()))
+    }
+
+    @Test func groupsDoNotFlicker() {
+        let records = scattered(80), first = layout(records)
+        let again = layout(records, previous: first)
+        #expect(again.markers.map(\.members) == first.markers.map(\.members))
+        // One new target changes only the group next to it.
+        let next = layout(records + [record(["id": "new", "lat": 48, "lon": 30, "velocity": NSNull()])], previous: first)
+        let kept = Set(next.markers.map(\.members)).intersection(first.markers.map(\.members)).count
+        #expect(kept >= first.markers.count - 3)
+    }
+
+    @Test func marksMoveOnlyALittle() {
+        let home = map.geometry.projection.point(GeoPoint(lat: 46.301, lon: 30.655))
+        let layout = layout([record(["id": "a", "velocity": NSNull()])], home: home)
+        let moved = layout.markers[0].center.distance(to: home) / unitsPerPoint
+        #expect(moved > 7 && moved <= 7.51)
+    }
+
+    @Test func areasAndPlacesOutsideHaveNoPoint() {
+        let layout = layout([record(["id": "a", "areaOnly": true]), record(["id": "b", "lat": 55.44, "lon": 42.31, "velocity": NSNull()]), record(["id": "c", "uncertaintyKm": 45, "velocity": NSNull()])])
+        #expect(layout.withoutPoint == ["a", "b"])
+        #expect(layout.markers.map(\.id) == ["c"])
+        #expect(layout.halos.count == 1)
+    }
+
+    @Test func findsTheMarkUnderThePointer() {
+        let layout = layout([record(["id": "a", "velocity": NSNull()])]), center = layout.markers[0].center
+        #expect(layout.hit(MapPoint(x: center.x + 12 * unitsPerPoint, y: center.y), slop: 6, unitsPerPoint: unitsPerPoint)?.id == "a")
+        #expect(layout.hit(MapPoint(x: center.x + 30 * unitsPerPoint, y: center.y), slop: 6, unitsPerPoint: unitsPerPoint) == nil)
+    }
+}
+
+@Suite struct SpeedTests {
+    /// The largest attack the map draws has to fit into one frame. Only the optimized build is fast:
+    /// swift test -c release -Xswiftc -enable-testing --filter SpeedTests
+    @Test func manyTargets() {
+        let targets = (0..<200).compactMap { (i: Int) -> Target? in
+            let lat = 46.5 + Double(i * 37 % 100) / 20, lon = 25 + Double(i * 61 % 100) / 8
+            let type = ["uav", "uav", "uav", "missile", "recon"][i % 5]
+            return target(["id": "t\(i)", "type": type, "lat": lat, "lon": lon])
+        }
+        var layout: MarkerLayout?
+        let times = (0..<9).map { _ in
+            ContinuousClock().measure {
+                layout = MarkerLayout.make(targets, serverNow: base, projection: map.geometry.projection, grouping: .init(unitsPerPoint: 39), home: nil, previous: layout)
+            }
+        }.sorted()
+        print("LAYOUT of \(targets.count) targets:", times[4])
+        #if DEBUG
+        #expect(times[4] < .milliseconds(400))
+        #else
+        #expect(times[4] < .milliseconds(16))
+        #endif
+    }
+}
