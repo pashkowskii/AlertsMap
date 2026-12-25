@@ -255,7 +255,7 @@ private func home(_ id: RegionID, _ records: [[String: Any]]) -> HomeAlert? {
         let model = SyntheticAttack.model(count: 60)
         for marker in model.layout.markers {
             let text = TargetCardContent(heading: marker.heading, targets: model.targets(of: marker), serverNow: model.serverNow, l10n: english)?.spoken ?? ""
-            #expect(text.contains("Error about "))
+            #expect(text.contains("Accuracy about "))
             #expect(!Self.isCyrillic(text), "\(text)")
         }
     }

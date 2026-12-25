@@ -118,7 +118,7 @@ struct TargetCardContent: Equatable {
             : newest == 0 ? l10n("up to \(oldest) min ago") : l10n("\(newest)–\(oldest) min ago")
         rows = [
             Row(name: l10n("Reported"), value: reported),
-            Row(name: l10n("Error"), value: l10n("about \(l10n.rounded(radius)) km")),
+            Row(name: l10n("Accuracy"), value: l10n("about \(l10n.rounded(radius)) km")),
             Row(name: l10n("Course"), value: heading.map(l10n.course) ?? (targets.count > 1 && targets.contains { $0.heading != nil } ? l10n("various") : l10n("unknown"))),
         ]
         if targets.count == 1, let sources = first.sourceCount { rows.append(Row(name: l10n("Sources"), value: String(sources))) }
