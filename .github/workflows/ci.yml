@@ -32,7 +32,7 @@ jobs:
             gh release download map-2026.12 --repo "$GITHUB_REPOSITORY" --pattern detail.bin --dir AlertsMap/Resources
           fi
           ./scripts/fetch-map.sh
-      - run: swift test --package-path Packages/AlertsKit
+      - run: swift test --package-path Packages/AlertsKit -Xswiftc -warnings-as-errors
 
   app:
     name: App
@@ -44,9 +44,11 @@ jobs:
           persist-credentials: false
       - *map
       - name: Test
-        run: >
-          xcodebuild -project AlertsMap.xcodeproj -scheme AlertsMap -destination 'platform=macOS'
-          -derivedDataPath build -resultBundlePath build/Tests.xcresult SWIFT_TREAT_WARNINGS_AS_ERRORS=YES -quiet test
+        run: |
+          # On the command line this would also apply to the package, and older versions of Xcode refuse that.
+          echo "SWIFT_TREAT_WARNINGS_AS_ERRORS = YES" > Config/Local.xcconfig
+          xcodebuild -project AlertsMap.xcodeproj -scheme AlertsMap -destination 'platform=macOS' \
+            -derivedDataPath build -resultBundlePath build/Tests.xcresult -quiet test
       - name: Show the failures
         if: failure()
         run: xcrun xcresulttool get test-results summary --path build/Tests.xcresult --compact | jq -r '.testFailures[] | .testName, .failureText'
