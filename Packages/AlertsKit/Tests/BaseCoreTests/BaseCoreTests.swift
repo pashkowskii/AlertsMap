@@ -113,3 +113,38 @@ let map = try! MapFile(data: mapData)
         #expect(map.catalog.search(town).regions.contains { $0.name == "\(community) громада" })
     }
 }
+
+@Suite struct LocatorTests {
+    private func names(_ lat: Double, _ lon: Double, _ accuracy: Double = 60) -> [String] {
+        switch map.locate(GeoPoint(lat: lat, lon: lon), accuracy: accuracy) {
+        case .inside(let region): [map.catalog[region].name]
+        case .near(let regions): ["near"] + regions.map { map.catalog[$0].name }
+        case .outside: ["outside"]
+        case .unclear: ["unclear"]
+        }
+    }
+
+    @Test func findsTheDistrict() {
+        #expect(names(50.4501, 30.5234) == ["м. Київ"])
+        #expect(names(49.7968, 30.1311) == ["Білоцерківський район"])
+        #expect(names(49.8397, 24.0297) == ["Львівський район"])
+        // By the sea and by the border of the country: water and a neighbour are not another region.
+        #expect(names(46.4846, 30.7326) == ["Одеський район"])
+        #expect(names(48.6208, 22.2879) == ["Ужгородський район"])
+        #expect(names(44.9521, 34.1024) == ["Сімферопольський район"])
+    }
+
+    @Test func doesNotGuessAtABorder() {
+        // Between Vyshneve and Kyiv.
+        let near = names(50.3891, 30.42)
+        #expect(near.first == "near")
+        #expect(near.contains("м. Київ") && near.contains("Бучанський район"))
+        #expect(names(50.4501, 30.5234, 60_000) == ["unclear"])
+    }
+
+    @Test func knowsWhenItIsAbroad() {
+        #expect(names(52.2297, 21.0122) == ["outside"])
+        #expect(names(47.0105, 28.8638) == ["outside"])
+        #expect(names(0, 0) == ["outside"])
+    }
+}
