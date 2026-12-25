@@ -104,7 +104,7 @@ struct SwitchView: View {
     let isOn: Bool
     let set: @MainActor @Sendable (Bool) -> Void
     var body: some View {
-        Toggle(label, isOn: Binding(get: { isOn }, set: set)).labelsHidden().toggleStyle(.switch).controlSize(.small).tint(Color(Palette.action))
+        Toggle(label, isOn: Binding(get: { isOn }, set: { set($0) })).labelsHidden().toggleStyle(.switch).controlSize(.small).tint(Color(Palette.action))
     }
 }
 

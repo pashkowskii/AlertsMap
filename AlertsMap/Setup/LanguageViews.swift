@@ -4,7 +4,7 @@ import SwiftUI
 private struct LanguageChoices: View {
     let model: SetupModel
     var body: some View {
-        Picker(model.preferences.l10n("Language"), selection: Binding(get: { model.preferences.language }, set: model.setLanguage)) {
+        Picker(model.preferences.l10n("Language"), selection: Binding(get: { model.preferences.language }, set: { model.setLanguage($0) })) {
             Text(verbatim: model.preferences.l10n.name(.system)).tag(AppLanguage.system)
             Divider()
             ForEach([AppLanguage.ukrainian, .english], id: \.self) { Text(verbatim: $0.ownName ?? "").tag($0) }
