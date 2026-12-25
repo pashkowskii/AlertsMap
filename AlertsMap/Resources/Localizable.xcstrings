@@ -1,0 +1,4440 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ ago" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ тому"
+          }
+        }
+      }
+    },
+    "%@ and %@" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ і %2$@"
+          }
+        }
+      }
+    },
+    "%@ and %lld more" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ та ще %2$lld"
+          }
+        }
+      }
+    },
+    "%@ hromadas" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ громади"
+          }
+        }
+      }
+    },
+    "%@ raions" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ райони"
+          }
+        }
+      }
+    },
+    "%@, a group of %lld" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, група: %2$lld"
+          }
+        }
+      }
+    },
+    "%@, error %lld km" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, похибка %2$lld км"
+          }
+        }
+      }
+    },
+    "%@, for over 2 weeks" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, понад 2 тижні"
+          }
+        }
+      }
+    },
+    "%@, opens in the browser" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, відкриється у браузері"
+          }
+        }
+      }
+    },
+    "%@, since %@" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, з %2$@"
+          }
+        }
+      }
+    },
+    "%@: alert ended" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: відбій тривоги"
+          }
+        }
+      }
+    },
+    "%@: in a part of it, %@" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: у частині, %2$@"
+          }
+        }
+      }
+    },
+    "%@: no alert" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: тривоги немає"
+          }
+        }
+      }
+    },
+    "%@: now %@" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: тепер %2$@"
+          }
+        }
+      }
+    },
+    "%@: occupied territory" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: окупована територія"
+          }
+        }
+      }
+    },
+    "%@: status unknown" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: стан невідомий"
+          }
+        }
+      }
+    },
+    "%lld aircraft" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld aircraft"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld aircraft"
+                }
+              }
+            }
+          }
+        },
+        "uk" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld літак"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld літаки"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld літаків"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld літаки"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld d" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld дн"
+          }
+        }
+      }
+    },
+    "%lld drones" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld drone"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld drones"
+                }
+              }
+            }
+          }
+        },
+        "uk" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld дрон"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld дрони"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld дронів"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld дрони"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld FPV drones" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld FPV drone"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld FPV drones"
+                }
+              }
+            }
+          }
+        },
+        "uk" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld FPV-дрон"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld FPV-дрони"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld FPV-дронів"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld FPV-дрони"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld guided bombs" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld guided bomb"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld guided bombs"
+                }
+              }
+            }
+          }
+        },
+        "uk" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld авіабомба"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld авіабомби"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld авіабомб"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld авіабомби"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld h" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld год"
+          }
+        }
+      }
+    },
+    "%lld h %lld min" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld год %2$lld хв"
+          }
+        }
+      }
+    },
+    "%lld hromadas" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld hromada"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld hromadas"
+                }
+              }
+            }
+          }
+        },
+        "uk" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld громада"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld громади"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld громад"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld громади"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld km" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld км"
+          }
+        }
+      }
+    },
+    "%lld min" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld хв"
+          }
+        }
+      }
+    },
+    "%lld min ago" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld хв тому"
+          }
+        }
+      }
+    },
+    "%lld missiles" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld missile"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld missiles"
+                }
+              }
+            }
+          }
+        },
+        "uk" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld ракета"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld ракети"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld ракет"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld ракети"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld more without a point" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ще %lld без точки"
+          }
+        }
+      }
+    },
+    "%lld more without an exact place" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ще %lld без точного місця"
+          }
+        }
+      }
+    },
+    "%lld oblasts" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld oblast"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld oblasts"
+                }
+              }
+            }
+          }
+        },
+        "uk" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld область"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld області"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld областей"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld області"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld places" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld place"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld places"
+                }
+              }
+            }
+          }
+        },
+        "uk" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld місце"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld місця"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld місць"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld місця"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld raions" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld raion"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld raions"
+                }
+              }
+            }
+          }
+        },
+        "uk" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld район"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld райони"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld районів"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld райони"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld reconnaissance drones" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld reconnaissance drone"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld reconnaissance drones"
+                }
+              }
+            }
+          }
+        },
+        "uk" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld розвідувальний дрон"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld розвідувальні дрони"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld розвідувальних дронів"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld розвідувальні дрони"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld s ago" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld с тому"
+          }
+        }
+      }
+    },
+    "%lld unknown targets" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld unknown target"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld unknown targets"
+                }
+              }
+            }
+          }
+        },
+        "uk" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld невідома ціль"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld невідомі цілі"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld невідомих цілей"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld невідомі цілі"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld–%lld h" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld–%2$lld год"
+          }
+        }
+      }
+    },
+    "%lld–%lld min" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld–%2$lld хв"
+          }
+        }
+      }
+    },
+    "%lld–%lld min ago" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld–%2$lld хв тому"
+          }
+        }
+      }
+    },
+    "<1 min" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "<1 хв"
+          }
+        }
+      }
+    },
+    "A red alert will look like this" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Так виглядатиме червона тривога"
+          }
+        }
+      }
+    },
+    "about %lld km" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "близько %lld км"
+          }
+        }
+      }
+    },
+    "About alerts in your region and their end" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Про тривогу та відбій у вашому регіоні"
+          }
+        }
+      }
+    },
+    "About Alerts Map" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Про Карту тривог"
+          }
+        }
+      }
+    },
+    "Above all windows, also in full screen. It makes no sound" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поверх усіх вікон, також на повний екран. Без звуку"
+          }
+        }
+      }
+    },
+    "Above all windows, until you close it" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поверх усіх вікон, доки не закриєте"
+          }
+        }
+      }
+    },
+    "After that the app will not warn you about alerts. You can close only the map." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Після цього додаток не попереджатиме про тривоги. Можна закрити лише карту."
+          }
+        }
+      }
+    },
+    "Air defence" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ППО"
+          }
+        }
+      }
+    },
+    "Air defence active" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Працює ППО"
+          }
+        }
+      }
+    },
+    "Air defence active at %@" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "О %@ працювала ППО"
+          }
+        }
+      }
+    },
+    "Air raid alert" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повітряна тривога"
+          }
+        }
+      }
+    },
+    "Air raid alert at %@" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "О %@ була повітряна тривога"
+          }
+        }
+      }
+    },
+    "Aircraft" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Авіація"
+          }
+        }
+      }
+    },
+    "Aircraft activity" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Активність авіації"
+          }
+        }
+      }
+    },
+    "Aircraft activity at %@" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "О %@ була активність авіації"
+          }
+        }
+      }
+    },
+    "Alert" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тривога"
+          }
+        }
+      }
+    },
+    "Alert in part of the oblast" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тривога в частині області"
+          }
+        }
+      }
+    },
+    "Alert in part of the raion" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тривога в частині району"
+          }
+        }
+      }
+    },
+    "Alert in part of the region" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тривога в частині регіону"
+          }
+        }
+      }
+    },
+    "Alert status unknown" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Стан тривоги невідомий"
+          }
+        }
+      }
+    },
+    "Alerts are not loaded yet" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тривоги ще не завантажено"
+          }
+        }
+      }
+    },
+    "Alerts in your region and across Ukraine" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тривоги у вашому регіоні та по всій країні"
+          }
+        }
+      }
+    },
+    "Alerts Map" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Карта тривог"
+          }
+        }
+      }
+    },
+    "Alerts Map. %@" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Карта тривог. %@"
+          }
+        }
+      }
+    },
+    "Alerts Map. The setup is not finished, no alerts arrive" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Карта тривог. Налаштування не завершено, тривоги не надходять"
+          }
+        }
+      }
+    },
+    "alerts.in.ua cannot check the token right now. Try again in a minute." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "alerts.in.ua зараз не може перевірити токен. Спробуйте за хвилину."
+          }
+        }
+      }
+    },
+    "alerts.in.ua refuses the connection. Try without a VPN" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "доступ до alerts.in.ua закрито. Спробуйте без VPN"
+          }
+        }
+      }
+    },
+    "alerts.in.ua rejected the token" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "alerts.in.ua відхилив токен"
+          }
+        }
+      }
+    },
+    "alerts.in.ua token" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Токен alerts.in.ua"
+          }
+        }
+      }
+    },
+    "Alerts: alerts.in.ua" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тривоги: alerts.in.ua"
+          }
+        }
+      }
+    },
+    "All sounds are off" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Усі звуки вимкнено"
+          }
+        }
+      }
+    },
+    "Allow" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дозволити"
+          }
+        }
+      }
+    },
+    "Allow it in System Settings, or choose a region below." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дозвольте його в системних налаштуваннях або виберіть регіон нижче."
+          }
+        }
+      }
+    },
+    "Allow it in the window of macOS, or enter the token again" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дозвольте у вікні macOS або введіть токен ще раз"
+          }
+        }
+      }
+    },
+    "Allowed" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дозволено"
+          }
+        }
+      }
+    },
+    "An alerts.in.ua token is needed" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Потрібен токен alerts.in.ua"
+          }
+        }
+      }
+    },
+    "An observation, not an alert signal" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Спостереження, не сигнал тривоги"
+          }
+        }
+      }
+    },
+    "Approximate movement of targets. NEPTUN collects the data from Telegram messages. It can be inaccurate, late or missing. This is not an official warning system: rely only on official alert signals." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Приблизний рух цілей. NEPTUN збирає дані з Telegram: вони можуть бути неточними, запізнюватися або бути відсутніми. Це не офіційна система оповіщення: орієнтуйтеся лише на офіційні сигнали."
+          }
+        }
+      }
+    },
+    "Approximate, data from NEPTUN. They do not affect the alert status" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Приблизно, за даними NEPTUN. На стан тривоги не впливають"
+          }
+        }
+      }
+    },
+    "Approximate, not all targets are shown" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Приблизно, показано не всі цілі"
+          }
+        }
+      }
+    },
+    "Approximate. Rely on official signals" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Приблизно. Орієнтуйтеся на офіційні сигнали"
+          }
+        }
+      }
+    },
+    "Artillery threat" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Загроза артобстрілу"
+          }
+        }
+      }
+    },
+    "Artillery threat at %@" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "О %@ була загроза артобстрілу"
+          }
+        }
+      }
+    },
+    "At %@" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "О %@"
+          }
+        }
+      }
+    },
+    "Back" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Назад"
+          }
+        }
+      }
+    },
+    "Ballistic missile" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Балістична ракета"
+          }
+        }
+      }
+    },
+    "Ballistic missiles" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Балістика"
+          }
+        }
+      }
+    },
+    "Ballistic threat" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Загроза балістики"
+          }
+        }
+      }
+    },
+    "Ballistic threat at %@" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "О %@ була загроза балістики"
+          }
+        }
+      }
+    },
+    "Banner for a red alert" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Банер червоної тривоги"
+          }
+        }
+      }
+    },
+    "Be ready to go to a shelter" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Будьте готові пройти в укриття"
+          }
+        }
+      }
+    },
+    "Belarus" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Білорусь"
+          }
+        }
+      }
+    },
+    "Black Sea" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чорне море"
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скасувати"
+          }
+        }
+      }
+    },
+    "Change" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Змінити"
+          }
+        }
+      }
+    },
+    "Change the token" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Змінити токен"
+          }
+        }
+      }
+    },
+    "Change the token to receive alerts again." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Змініть токен, щоб знову отримувати тривоги."
+          }
+        }
+      }
+    },
+    "Check" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перевірити"
+          }
+        }
+      }
+    },
+    "Check that Wi-Fi is on, or choose a region below." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перевірте, чи ввімкнено Wi-Fi, або виберіть регіон нижче."
+          }
+        }
+      }
+    },
+    "Check that you can hear it well" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перевірте, чи добре його чутно"
+          }
+        }
+      }
+    },
+    "Check the warning" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перевірити попередження"
+          }
+        }
+      }
+    },
+    "Checking…" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перевіряємо…"
+          }
+        }
+      }
+    },
+    "Chemical threat" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Хімічна загроза"
+          }
+        }
+      }
+    },
+    "Chemical threat at %@" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "О %@ була хімічна загроза"
+          }
+        }
+      }
+    },
+    "Choose a region" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вибрати регіон"
+          }
+        }
+      }
+    },
+    "Choose a region below." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Виберіть регіон нижче."
+          }
+        }
+      }
+    },
+    "Choose an oblast, raion or hromada in the settings." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Виберіть область, район або громаду в налаштуваннях."
+          }
+        }
+      }
+    },
+    "Choose your region" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Виберіть свій регіон"
+          }
+        }
+      }
+    },
+    "Close" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Закрити"
+          }
+        }
+      }
+    },
+    "Close the map" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Закрити карту"
+          }
+        }
+      }
+    },
+    "Closer to my region first, approximately" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Спочатку ближчі до мого регіону, приблизно"
+          }
+        }
+      }
+    },
+    "Collapsed" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Згорнуто"
+          }
+        }
+      }
+    },
+    "Confirmed at %@" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Підтверджено о %@"
+          }
+        }
+      }
+    },
+    "Continue the setup" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Продовжити налаштування"
+          }
+        }
+      }
+    },
+    "Copy" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скопіювати"
+          }
+        }
+      }
+    },
+    "Could not find your location" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не вдалося визначити місце"
+          }
+        }
+      }
+    },
+    "Course" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Курс"
+          }
+        }
+      }
+    },
+    "Crimea" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Крим"
+          }
+        }
+      }
+    },
+    "Current token" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поточний токен"
+          }
+        }
+      }
+    },
+    "Cut" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вирізати"
+          }
+        }
+      }
+    },
+    "Dashed lines show the alerts as of %@." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пунктиром показано тривоги станом на %@."
+          }
+        }
+      }
+    },
+    "Data from %@" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дані за %@"
+          }
+        }
+      }
+    },
+    "Data: NEPTUN" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дані: NEPTUN"
+          }
+        }
+      }
+    },
+    "Do not change" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не змінювати"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Виконано"
+          }
+        }
+      }
+    },
+    "Drone" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дрон"
+          }
+        }
+      }
+    },
+    "Drone threat" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Загроза дронів"
+          }
+        }
+      }
+    },
+    "Drone threat at %@" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "О %@ була загроза дронів"
+          }
+        }
+      }
+    },
+    "Drones" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дрони"
+          }
+        }
+      }
+    },
+    "Edit" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Редагування"
+          }
+        }
+      }
+    },
+    "End of the alert" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відбій"
+          }
+        }
+      }
+    },
+    "end of the alert" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "відбій"
+          }
+        }
+      }
+    },
+    "Error" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Похибка"
+          }
+        }
+      }
+    },
+    "Everything is off: the app will not warn you" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Усе вимкнено: додаток не попередить про тривогу"
+          }
+        }
+      }
+    },
+    "Everything is on" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Усе ввімкнено"
+          }
+        }
+      }
+    },
+    "Except hromadas near the front: %lld" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Крім громад біля фронту: %lld"
+          }
+        }
+      }
+    },
+    "Except hromadas near the front: %lld. Confirmed at %@" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Крім громад біля фронту: %1$lld. Підтверджено о %2$@"
+          }
+        }
+      }
+    },
+    "Exit full screen" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вийти з повного екрана"
+          }
+        }
+      }
+    },
+    "Expanded" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Розгорнуто"
+          }
+        }
+      }
+    },
+    "Find" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Визначити"
+          }
+        }
+      }
+    },
+    "Find my region by location" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Визначити за розташуванням"
+          }
+        }
+      }
+    },
+    "First choose a region and check the token" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Спочатку виберіть регіон і перевірте токен"
+          }
+        }
+      }
+    },
+    "Follow sirens and official warnings" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Стежте за сиреною та офіційними сповіщеннями"
+          }
+        }
+      }
+    },
+    "Found: %lld" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Знайдено: %lld"
+          }
+        }
+      }
+    },
+    "FPV drone" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FPV-дрон"
+          }
+        }
+      }
+    },
+    "Full screen" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На весь екран"
+          }
+        }
+      }
+    },
+    "Get a new one" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отримати новий"
+          }
+        }
+      }
+    },
+    "Get one at alerts.in.ua" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отримати на alerts.in.ua"
+          }
+        }
+      }
+    },
+    "Getting data from alerts.in.ua" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отримуємо дані alerts.in.ua"
+          }
+        }
+      }
+    },
+    "Go to a shelter now" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прямуйте в укриття"
+          }
+        }
+      }
+    },
+    "Go to a shelter now." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прямуйте в укриття."
+          }
+        }
+      }
+    },
+    "Go to a shelter now. Started at %@." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прямуйте в укриття. Початок о %@."
+          }
+        }
+      }
+    },
+    "Got it" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зрозуміло"
+          }
+        }
+      }
+    },
+    "Guided bomb" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Керована авіабомба"
+          }
+        }
+      }
+    },
+    "Guided bomb threat" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Загроза авіабомб"
+          }
+        }
+      }
+    },
+    "Guided bomb threat at %@" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "О %@ була загроза авіабомб"
+          }
+        }
+      }
+    },
+    "Guided bombs" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Авіабомби"
+          }
+        }
+      }
+    },
+    "Hide Alerts Map" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сховати Карту тривог"
+          }
+        }
+      }
+    },
+    "Hide Others" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сховати інші"
+          }
+        }
+      }
+    },
+    "Hide the targets" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сховати цілі"
+          }
+        }
+      }
+    },
+    "Hide. What you typed will stay" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сховати. Введене залишиться"
+          }
+        }
+      }
+    },
+    "Hromadas" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Громади"
+          }
+        }
+      }
+    },
+    "Hungary" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Угорщина"
+          }
+        }
+      }
+    },
+    "In your region" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "У вашому регіоні"
+          }
+        }
+      }
+    },
+    "In your region since %@" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "У вашому регіоні, з %@"
+          }
+        }
+      }
+    },
+    "It lasted %@." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тривога тривала %@."
+          }
+        }
+      }
+    },
+    "just now" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "щойно"
+          }
+        }
+      }
+    },
+    "Keep the Mac awake" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не давати Mac заснути"
+          }
+        }
+      }
+    },
+    "Kyiv and %lld oblasts" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Kyiv and %lld oblast"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Kyiv and %lld oblasts"
+                }
+              }
+            }
+          }
+        },
+        "uk" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Київ і %lld область"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Київ і %lld області"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Київ і %lld областей"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Київ і %lld області"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Language" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Мова"
+          }
+        }
+      }
+    },
+    "Large map" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Велика карта"
+          }
+        }
+      }
+    },
+    "lasts %@" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "триває %@"
+          }
+        }
+      }
+    },
+    "Level not given. Go to a shelter now" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Рівень не вказано. Прямуйте в укриття"
+          }
+        }
+      }
+    },
+    "Level not given. Go to a shelter now." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Рівень не вказано. Прямуйте в укриття."
+          }
+        }
+      }
+    },
+    "Listen" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прослухати"
+          }
+        }
+      }
+    },
+    "Listen: %@" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прослухати: %@"
+          }
+        }
+      }
+    },
+    "Loading approximate targets…" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Завантажуємо приблизні цілі…"
+          }
+        }
+      }
+    },
+    "Loading…" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Завантаження…"
+          }
+        }
+      }
+    },
+    "Looking for your region…" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Визначаємо ваш регіон…"
+          }
+        }
+      }
+    },
+    "Loud, three times" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Гучний, тричі"
+          }
+        }
+      }
+    },
+    "Luhansk Oblast" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Луганщина"
+          }
+        }
+      }
+    },
+    "macOS asks for the password of your Mac. Enter it and choose Always Allow. If there is no window, press Try again." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS просить пароль вашого Mac. Введіть його й виберіть «Завжди дозволяти». Якщо вікна немає, натисніть «Повторити»."
+          }
+        }
+      }
+    },
+    "macOS does not let the app read its token. Open Alerts Map and follow the sirens." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS не дає застосунку прочитати токен. Відкрийте застосунок і стежте за сиренами."
+          }
+        }
+      }
+    },
+    "macOS will ask for permission. The app never sends your location anywhere." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS попросить дозвіл. Додаток нікуди не надсилає ваше місце."
+          }
+        }
+      }
+    },
+    "macOS will ask in the top right corner, and the panel will hide for that time. You can also allow it later in the settings." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS покаже запит угорі праворуч, панель на цей час сховається. Дозвіл можна надати й пізніше в налаштуваннях."
+          }
+        }
+      }
+    },
+    "Map" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Карта"
+          }
+        }
+      }
+    },
+    "Map of Ukraine. %@" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Карта України. %@"
+          }
+        }
+      }
+    },
+    "May not warn you: %@" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Може не попередити: %@"
+          }
+        }
+      }
+    },
+    "Messages on the screen about alerts and their end" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повідомлення на екрані про тривогу та відбій"
+          }
+        }
+      }
+    },
+    "MiG-31K" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "МіГ-31К"
+          }
+        }
+      }
+    },
+    "MiG-31K airborne" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зліт МіГ-31К"
+          }
+        }
+      }
+    },
+    "MiG-31K airborne at %@" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "О %@ був зліт МіГ-31К"
+          }
+        }
+      }
+    },
+    "Military aircraft" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Військова авіація"
+          }
+        }
+      }
+    },
+    "Minimize" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Згорнути"
+          }
+        }
+      }
+    },
+    "Missile" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ракета"
+          }
+        }
+      }
+    },
+    "Missile threat" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ракетна загроза"
+          }
+        }
+      }
+    },
+    "Missile threat at %@" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "О %@ була ракетна загроза"
+          }
+        }
+      }
+    },
+    "Missiles" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ракети"
+          }
+        }
+      }
+    },
+    "Moldova" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Молдова"
+          }
+        }
+      }
+    },
+    "My region" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Мій регіон"
+          }
+        }
+      }
+    },
+    "my region" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "мій регіон"
+          }
+        }
+      }
+    },
+    "Near %@" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Орієнтир: %@"
+          }
+        }
+      }
+    },
+    "Needs permission in System Settings" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Потрібен дозвіл у системних налаштуваннях"
+          }
+        }
+      }
+    },
+    "NEPTUN has limited access to the targets for now" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NEPTUN тимчасово обмежив доступ до цілей"
+          }
+        }
+      }
+    },
+    "NEPTUN shows no targets right now" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NEPTUN зараз не показує цілей"
+          }
+        }
+      }
+    },
+    "NEPTUN shows no targets right now. This does not mean there is no danger." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NEPTUN зараз не показує цілей. Це не означає, що небезпеки немає."
+          }
+        }
+      }
+    },
+    "New token" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Новий токен"
+          }
+        }
+      }
+    },
+    "No access to the token" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Немає доступу до токена"
+          }
+        }
+      }
+    },
+    "No access to your location" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Немає доступу до розташування"
+          }
+        }
+      }
+    },
+    "No access: no alerts arrive" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Немає доступу: тривоги не надходять"
+          }
+        }
+      }
+    },
+    "No alert" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тривоги немає"
+          }
+        }
+      }
+    },
+    "No alert at %@" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "О %@ тривоги не було"
+          }
+        }
+      }
+    },
+    "No alerts arrive without it" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Без нього тривоги не надходять."
+          }
+        }
+      }
+    },
+    "No alerts in the list" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тривог немає у списку"
+          }
+        }
+      }
+    },
+    "No alerts will arrive until you change it" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тривоги не надходять, доки токен не змінено."
+          }
+        }
+      }
+    },
+    "No connection to alerts.in.ua" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Немає зв’язку з alerts.in.ua"
+          }
+        }
+      }
+    },
+    "No connection to alerts.in.ua for over 5 min. Follow the sirens." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Немає зв’язку з alerts.in.ua понад 5 хв. Стежте за сиреною."
+          }
+        }
+      }
+    },
+    "No connection. Try again." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Немає зв’язку. Спробуйте ще раз."
+          }
+        }
+      }
+    },
+    "no data for %@" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "немає даних %@"
+          }
+        }
+      }
+    },
+    "No exact match. Similar names" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Точного збігу немає. Схожі назви"
+          }
+        }
+      }
+    },
+    "No matches for “%@”. Check the spelling or type only the beginning of the name." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для «%@» збігів немає. Перевірте написання або введіть лише початок назви."
+          }
+        }
+      }
+    },
+    "No sound: %@" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Без звуку: %@"
+          }
+        }
+      }
+    },
+    "No target data. This does not affect the alerts" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Цілі недоступні. На тривоги це не впливає"
+          }
+        }
+      }
+    },
+    "No token" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Токен не вказано"
+          }
+        }
+      }
+    },
+    "No token yet?" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ще не маєте токена?"
+          }
+        }
+      }
+    },
+    "Not checked yet" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ще не перевірено"
+          }
+        }
+      }
+    },
+    "Not checked yet: no answer from alerts.in.ua" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ще не перевірено: немає відповіді alerts.in.ua"
+          }
+        }
+      }
+    },
+    "Not confirmed" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не підтверджено"
+          }
+        }
+      }
+    },
+    "Not selected" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не вибрано"
+          }
+        }
+      }
+    },
+    "Not set: no alerts arrive" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не вказано: тривоги не надходять"
+          }
+        }
+      }
+    },
+    "Nothing found" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нічого не знайдено"
+          }
+        }
+      }
+    },
+    "Notifications" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сповіщення"
+          }
+        }
+      }
+    },
+    "notifications are not allowed yet" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "сповіщення ще не дозволено"
+          }
+        }
+      }
+    },
+    "Notifications are off" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сповіщення вимкнено"
+          }
+        }
+      }
+    },
+    "Notifications are off in macOS" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сповіщення вимкнено в системі"
+          }
+        }
+      }
+    },
+    "notifications are off in macOS" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "сповіщення вимкнено в macOS"
+          }
+        }
+      }
+    },
+    "Notifications from Alerts Map will look like this." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Так виглядатимуть сповіщення «Карти тривог»."
+          }
+        }
+      }
+    },
+    "Notifications on the screen" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сповіщення на екрані"
+          }
+        }
+      }
+    },
+    "Oblast, raion or hromada" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Область, район або громада"
+          }
+        }
+      }
+    },
+    "Oblasts and cities" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Області та міста"
+          }
+        }
+      }
+    },
+    "OK" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        }
+      }
+    },
+    "On the screen" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На екрані"
+          }
+        }
+      }
+    },
+    "One short tone" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Один короткий"
+          }
+        }
+      }
+    },
+    "Only a red alert will show on the screen." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На екрані з’явиться лише червона тривога."
+          }
+        }
+      }
+    },
+    "Only the alerts are on the map." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На карті лише тривоги."
+          }
+        }
+      }
+    },
+    "Open" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відкрити"
+          }
+        }
+      }
+    },
+    "Open at login" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запускати разом із macOS"
+          }
+        }
+      }
+    },
+    "Open Settings" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відкрити налаштування"
+          }
+        }
+      }
+    },
+    "Open System Settings" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відкрити системні налаштування"
+          }
+        }
+      }
+    },
+    "Open the map" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відкрити карту"
+          }
+        }
+      }
+    },
+    "Outside Ukraine" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поза межами України"
+          }
+        }
+      }
+    },
+    "Over the sea" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Над морем"
+          }
+        }
+      }
+    },
+    "part of the region" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "частина регіону"
+          }
+        }
+      }
+    },
+    "Paste" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вставити"
+          }
+        }
+      }
+    },
+    "Paste the token" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вставте токен"
+          }
+        }
+      }
+    },
+    "Permanent formal alert, occupied territories" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Постійна формальна тривога, окуповані території"
+          }
+        }
+      }
+    },
+    "Place not found on the map" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Місце не знайдено на карті"
+          }
+        }
+      }
+    },
+    "Place not given" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Місце не вказано"
+          }
+        }
+      }
+    },
+    "Poland" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Польща"
+          }
+        }
+      }
+    },
+    "Quiet" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тихий"
+          }
+        }
+      }
+    },
+    "Quit" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вийти"
+          }
+        }
+      }
+    },
+    "Quit Alerts Map" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вийти з Карти тривог"
+          }
+        }
+      }
+    },
+    "Quit Alerts Map?" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вийти з Карти тривог?"
+          }
+        }
+      }
+    },
+    "Radiation threat" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Радіаційна загроза"
+          }
+        }
+      }
+    },
+    "Radiation threat at %@" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "О %@ була радіаційна загроза"
+          }
+        }
+      }
+    },
+    "Raions" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Райони"
+          }
+        }
+      }
+    },
+    "Raised to red. Go to a shelter now." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Рівень зріс до червоного. Прямуйте в укриття."
+          }
+        }
+      }
+    },
+    "Reconnaissance drone" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Розвідувальний дрон"
+          }
+        }
+      }
+    },
+    "Red alert" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Червона тривога"
+          }
+        }
+      }
+    },
+    "red alert" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "червона тривога"
+          }
+        }
+      }
+    },
+    "Region borders, CC BY 4.0" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Межі регіонів, CC BY 4.0"
+          }
+        }
+      }
+    },
+    "Region not selected" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Регіон не вибрано"
+          }
+        }
+      }
+    },
+    "Rejected: no alerts arrive" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відхилено: тривоги не надходять"
+          }
+        }
+      }
+    },
+    "Reported" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повідомлено"
+          }
+        }
+      }
+    },
+    "Romania" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Румунія"
+          }
+        }
+      }
+    },
+    "roughly east" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "приблизно на схід"
+          }
+        }
+      }
+    },
+    "roughly north" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "приблизно на північ"
+          }
+        }
+      }
+    },
+    "roughly northeast" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "приблизно на північний схід"
+          }
+        }
+      }
+    },
+    "roughly northwest" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "приблизно на північний захід"
+          }
+        }
+      }
+    },
+    "roughly south" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "приблизно на південь"
+          }
+        }
+      }
+    },
+    "roughly southeast" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "приблизно на південний схід"
+          }
+        }
+      }
+    },
+    "roughly southwest" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "приблизно на південний захід"
+          }
+        }
+      }
+    },
+    "roughly west" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "приблизно на захід"
+          }
+        }
+      }
+    },
+    "Russia" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Росія"
+          }
+        }
+      }
+    },
+    "Sea of Azov" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Азовське море"
+          }
+        }
+      }
+    },
+    "Search for a region" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пошук регіону"
+          }
+        }
+      }
+    },
+    "Select" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вибрати"
+          }
+        }
+      }
+    },
+    "Select All" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вибрати все"
+          }
+        }
+      }
+    },
+    "Selected now" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зараз вибрано"
+          }
+        }
+      }
+    },
+    "Settings" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Налаштування"
+          }
+        }
+      }
+    },
+    "Settings…" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Налаштування…"
+          }
+        }
+      }
+    },
+    "Shelling" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обстріли"
+          }
+        }
+      }
+    },
+    "Shelling near the front" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обстріли біля фронту"
+          }
+        }
+      }
+    },
+    "Short" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Короткий"
+          }
+        }
+      }
+    },
+    "Show all oblasts" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показати всі області"
+          }
+        }
+      }
+    },
+    "Show or hide the targets" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показати або сховати цілі"
+          }
+        }
+      }
+    },
+    "Show targets on the map" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показувати цілі на карті"
+          }
+        }
+      }
+    },
+    "Show the targets" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показати цілі"
+          }
+        }
+      }
+    },
+    "Show the whole area" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показати всю територію"
+          }
+        }
+      }
+    },
+    "Show the whole circle" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показати все коло"
+          }
+        }
+      }
+    },
+    "Shows the banner and a notification, plays the red alert sound as loud as the Mac is now" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Покаже банер і сповіщення. Звук пролунає з гучністю, яка зараз на Mac"
+          }
+        }
+      }
+    },
+    "Slovakia" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Словаччина"
+          }
+        }
+      }
+    },
+    "Some of the data could not be read" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Частину даних не вдалося прочитати"
+          }
+        }
+      }
+    },
+    "Some of the target data could not be read" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Частину даних про цілі не вдалося прочитати"
+          }
+        }
+      }
+    },
+    "Sound" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Звук"
+          }
+        }
+      }
+    },
+    "Sound: %@" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Звук: %@"
+          }
+        }
+      }
+    },
+    "Sources" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Джерела"
+          }
+        }
+      }
+    },
+    "Start" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Почати"
+          }
+        }
+      }
+    },
+    "Status unknown" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Стан невідомий"
+          }
+        }
+      }
+    },
+    "Stay in the shelter until it has ended" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Залишайтеся в укритті до відбою"
+          }
+        }
+      }
+    },
+    "Stay in the shelter until the alert has ended" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Залишайтеся в укритті, доки не почуєте відбій"
+          }
+        }
+      }
+    },
+    "Stays until a new one is accepted" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Діє, доки новий не пройде перевірку"
+          }
+        }
+      }
+    },
+    "Still selected: %@" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поки що вибрано: %@"
+          }
+        }
+      }
+    },
+    "Stop" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зупинити"
+          }
+        }
+      }
+    },
+    "Street fighting" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вуличні бої"
+          }
+        }
+      }
+    },
+    "Street fighting threat" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Загроза вуличних боїв"
+          }
+        }
+      }
+    },
+    "Street fighting threat at %@" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "О %@ була загроза вуличних боїв"
+          }
+        }
+      }
+    },
+    "Suggest a change when I travel" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пропонувати зміну в дорозі"
+          }
+        }
+      }
+    },
+    "System (%@)" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Системна (%@)"
+          }
+        }
+      }
+    },
+    "Target data from %@, updating…" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дані про цілі за %@, оновлюємо…"
+          }
+        }
+      }
+    },
+    "Targets" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Цілі"
+          }
+        }
+      }
+    },
+    "Targets are off" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Цілі вимкнено"
+          }
+        }
+      }
+    },
+    "Targets on the map do not replace an alert. Follow sirens and official warnings." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Цілі на карті не замінюють сигналу тривоги. Стежте за сиреною та офіційними сповіщеннями."
+          }
+        }
+      }
+    },
+    "Targets, approximate, data from NEPTUN: %@" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Цілі, приблизно, за даними NEPTUN: %@"
+          }
+        }
+      }
+    },
+    "Targets: %lld" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Цілі: %lld"
+          }
+        }
+      }
+    },
+    "The alert is over." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тривогу скасовано."
+          }
+        }
+      }
+    },
+    "The app keeps trying to connect." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Додаток пробує підключитися автоматично."
+          }
+        }
+      }
+    },
+    "The app never changes the volume of your Mac. If the sound is off, it stays silent." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Додаток ніколи не змінює гучність Mac. Якщо звук вимкнено, він мовчить."
+          }
+        }
+      }
+    },
+    "the app will not open after a restart" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "додаток не запуститься після перезавантаження"
+          }
+        }
+      }
+    },
+    "The app will not warn you: turn on notifications or a sound." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Додаток не попередить про тривогу: увімкніть сповіщення або звук."
+          }
+        }
+      }
+    },
+    "The app will show if there is an alert" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Додаток покаже, чи є в ньому тривога"
+          }
+        }
+      }
+    },
+    "The app will warn you about alerts here" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Про тривоги тут додаток попереджатиме"
+          }
+        }
+      }
+    },
+    "The end of the alert is not confirmed" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відбою не підтверджено"
+          }
+        }
+      }
+    },
+    "The error is larger than the screen" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Похибка більша за екран"
+          }
+        }
+      }
+    },
+    "The key the app gets official alerts with" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ключ, з яким додаток отримує офіційні тривоги"
+          }
+        }
+      }
+    },
+    "The location is not exact enough. Choose your region." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Визначити точніше не вдалося. Виберіть свій."
+          }
+        }
+      }
+    },
+    "The loud sound of a red alert" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Гучний сигнал червоної тривоги"
+          }
+        }
+      }
+    },
+    "The mark is moved along its course. The dot shows where the target was reported." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Позначку зсунуто за курсом. Крапка показує, звідки повідомили про ціль."
+          }
+        }
+      }
+    },
+    "The new token is saved" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Новий токен збережено"
+          }
+        }
+      }
+    },
+    "The newest reports first" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Спочатку найновіші"
+          }
+        }
+      }
+    },
+    "The point shows where the target is heading" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Точка показує, куди прямує ціль"
+          }
+        }
+      }
+    },
+    "The region never changes without your consent" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Без вашої згоди регіон не зміниться"
+          }
+        }
+      }
+    },
+    "The selected region has not changed: %@. You can find another one below." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вибраний регіон не змінено: %@. Інший можна знайти нижче."
+          }
+        }
+      }
+    },
+    "The selected region is right: %@" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Регіон вибрано правильно: %@"
+          }
+        }
+      }
+    },
+    "The token is kept only in the Keychain of this Mac." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Токен зберігається лише в Keychain на цьому Mac."
+          }
+        }
+      }
+    },
+    "The token was rejected. Check that you copied all of it." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Токен відхилено. Перевірте, чи скопійовано його повністю."
+          }
+        }
+      }
+    },
+    "The token works, but the Keychain did not save it. Try again." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Токен діє, але Keychain не дав його зберегти. Спробуйте ще раз."
+          }
+        }
+      }
+    },
+    "There is no complete data about the alerts yet." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повних даних про тривоги ще немає."
+          }
+        }
+      }
+    },
+    "There will be no message on the screen, only a sound." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повідомлення про тривогу на екрані не буде, лише звук."
+          }
+        }
+      }
+    },
+    "This app does not replace sirens and official alert warnings." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Додаток не замінює сирену та офіційні сповіщення про тривогу."
+          }
+        }
+      }
+    },
+    "This does not look like a token: it has no spaces and only Latin letters." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Це не схоже на токен: у ньому не буває пробілів і кирилиці."
+          }
+        }
+      }
+    },
+    "This is a check, not an alert" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Це перевірка, не тривога"
+          }
+        }
+      }
+    },
+    "This Mac seems to be outside Ukraine" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Цей Mac, схоже, не в Україні"
+          }
+        }
+      }
+    },
+    "This target is no longer in the data" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Цієї цілі вже немає в даних"
+          }
+        }
+      }
+    },
+    "This usually takes a few seconds." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зазвичай це триває кілька секунд."
+          }
+        }
+      }
+    },
+    "time unknown" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "час невідомий"
+          }
+        }
+      }
+    },
+    "Token rejected" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Токен відхилено"
+          }
+        }
+      }
+    },
+    "token rejected" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "токен відхилено"
+          }
+        }
+      }
+    },
+    "Try again" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повторити"
+          }
+        }
+      }
+    },
+    "Try now" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Спробувати зараз"
+          }
+        }
+      }
+    },
+    "Turn on" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Увімкнути"
+          }
+        }
+      }
+    },
+    "Turn on the display for a red alert" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вмикати екран під час червоної тривоги"
+          }
+        }
+      }
+    },
+    "Undo" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скасувати"
+          }
+        }
+      }
+    },
+    "unknown" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "невідомий"
+          }
+        }
+      }
+    },
+    "Unknown target" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Невідома ціль"
+          }
+        }
+      }
+    },
+    "up to %lld d" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "до %lld дн"
+          }
+        }
+      }
+    },
+    "up to %lld min ago" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "до %lld хв тому"
+          }
+        }
+      }
+    },
+    "Update now" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оновити зараз"
+          }
+        }
+      }
+    },
+    "Updated %@" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оновлено %@"
+          }
+        }
+      }
+    },
+    "Updating the target data…" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оновлюємо дані про цілі…"
+          }
+        }
+      }
+    },
+    "Valid" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дійсний"
+          }
+        }
+      }
+    },
+    "Valid, kept only in the Keychain" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дійсний, зберігається лише в Keychain"
+          }
+        }
+      }
+    },
+    "various" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "різний"
+          }
+        }
+      }
+    },
+    "View" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перегляд"
+          }
+        }
+      }
+    },
+    "Warnings" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Попередження"
+          }
+        }
+      }
+    },
+    "While it is plugged in and the lid is open. The display still turns off" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поки він під’єднаний до живлення, а кришка відкрита. Екран гасне, як завжди"
+          }
+        }
+      }
+    },
+    "Whole country" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Уся країна"
+          }
+        }
+      }
+    },
+    "Whole oblast" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Уся область"
+          }
+        }
+      }
+    },
+    "Window" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вікно"
+          }
+        }
+      }
+    },
+    "Yellow alert" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Жовта тривога"
+          }
+        }
+      }
+    },
+    "yellow alert" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "жовта тривога"
+          }
+        }
+      }
+    },
+    "Yellow level, started at %@." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Жовтий рівень, початок о %@."
+          }
+        }
+      }
+    },
+    "Yellow level." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Жовтий рівень."
+          }
+        }
+      }
+    },
+    "You are near a boundary" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ви біля межі регіонів"
+          }
+        }
+      }
+    },
+    "You can switch to the browser or mail. If you hide the panel, click this icon at the top of the screen: what you typed will stay." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Можна перейти в браузер або пошту. Якщо сховаєте панель, натисніть цей значок угорі екрана: введене залишиться."
+          }
+        }
+      }
+    },
+    "You can switch to the browser or mail: the panel stays open and keeps what you typed." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Можна перейти в браузер або пошту: панель не закриється, а введене залишиться."
+          }
+        }
+      }
+    },
+    "You seem to be in %@" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Схоже, ви тут: %@"
+          }
+        }
+      }
+    },
+    "Your region" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваш регіон"
+          }
+        }
+      }
+    },
+    "Your region is still %@." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваш регіон досі: %@."
+          }
+        }
+      }
+    },
+    "Your region is still %@. Open the app to change it." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваш регіон досі: %@. Щоб змінити, відкрийте додаток."
+          }
+        }
+      }
+    },
+    "Zoom in" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Наблизити"
+          }
+        }
+      }
+    },
+    "Zoom out" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Віддалити"
+          }
+        }
+      }
+    },
+    "Zoom to the target" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Наблизити ціль"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}
