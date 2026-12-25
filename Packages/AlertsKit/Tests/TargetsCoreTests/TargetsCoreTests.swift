@@ -236,3 +236,99 @@ struct Seeded: RandomNumberGenerator {
         return z ^ (z >> 31)
     }
 }
+
+@Suite struct StoreTests {
+    private func run(_ frames: Data...) -> TargetsStore {
+        var store = TargetsStore()
+        for frame in frames { if let frame = read(frame) { _ = store.apply(frame, serverNow: base) } }
+        return store
+    }
+    private let second = record(["id": "bad_002"])
+
+    @Test func oneBadRecordDoesNotCostTheOthers() {
+        let store = run(snapshotFrame([NSNull(), record(), 5, second, ["id": 1]]))
+        #expect(store.targets.keys.sorted() == ["bad_001", "bad_002"])
+        #expect(store.isPartlyUnreadable)
+    }
+
+    @Test func newestRecordWins() {
+        let new = record(["locality": "Нове", "updatedAt": ago(1)]), old = record(["locality": "Старе"])
+        #expect(run(snapshotFrame([new, old])).targets["bad_001"]?.place.title(in: .ukrainian) == "Нове, Одеська область")
+        #expect(run(snapshotFrame([new]), frame("upsert", old)).targets["bad_001"]?.place.title(in: .ukrainian) == "Нове, Одеська область")
+        let same = record(["locality": "Виправлено"])
+        #expect(run(snapshotFrame([record()]), frame("upsert", same)).targets["bad_001"]?.place.title(in: .ukrainian) == "Виправлено, Одеська область")
+    }
+
+    @Test func recordsAreReplacedNotMerged() {
+        let store = run(snapshotFrame([record()]), frame("upsert", record(without: ["velocity", "confirmedAt"])))
+        #expect(store.targets["bad_001"]?.velocity == nil)
+        #expect(store.targets["bad_001"]?.confirmedAt == nil)
+    }
+
+    @Test func removedRecordsDoNotComeBack() {
+        let start = snapshotFrame([record(), second]), remove = frame("remove", ["id": "bad_001"])
+        #expect(run(start, remove, frame("upsert", record())).targets.keys.sorted() == ["bad_002"])
+        #expect(run(start, remove, frame("upsert", record(["updatedAt": ago(1)]))).targets.count == 2)
+        #expect(run(start, frame("upsert", record(["status": "resolved"]))).targets.keys.sorted() == ["bad_002"])
+        #expect(run(start, frame("remove", ["id": "never_seen"])).targets.count == 2)
+    }
+
+    @Test func futureTimeDoesNotBlockUpdates() {
+        let store = run(snapshotFrame([record(["updatedAt": "2099-01-01T00:00:00Z"])]), frame("upsert", record(["locality": "Нове"])))
+        #expect(store.targets["bad_001"]?.place.title(in: .ukrainian) == "Нове, Одеська область")
+    }
+
+    @Test func onlyACorrectListClears() {
+        let start = snapshotFrame([record(), second])
+        #expect(run(start, snapshotFrame([second])).targets.keys.sorted() == ["bad_002"])
+        #expect(run(start, snapshotFrame([])).targets.isEmpty)
+        #expect(run(start, frame("snapshot", ["threats": NSNull()])).targets.count == 2)
+    }
+
+    @Test func unreadableUpdateMakesTheOldOneStale() {
+        let store = run(snapshotFrame([record(), second]), frame("upsert", record(["lat": "x", "updatedAt": ago(1)])))
+        #expect(store.targets["bad_001"]?.isStale == true)
+        #expect(store.targets["bad_001"]?.position != nil)
+        #expect(store.targets["bad_002"]?.isStale == false)
+    }
+
+    @Test func oldRecordsLeave() {
+        #expect(run(snapshotFrame([record(["updatedAt": ago(90), "confirmedAt": ago(90)])])).targets.isEmpty)
+    }
+
+    @Test func keepsTheNewestFiveHundred() {
+        let records = (0..<1900).map { record(["id": "t\($0)", "updatedAt": ago(Double($0) / 60)]) }
+        let store = run(snapshotFrame(records))
+        #expect(store.targets.count == 500)
+        #expect(store.isTruncated)
+        #expect(store.targets["t0"] != nil && store.targets["t499"] != nil && store.targets["t500"] == nil)
+        guard case .snapshot(let list, _) = read(snapshotFrame([Any](repeating: record(), count: 3000))) else { Issue.record(); return }
+        #expect(list.count == 2000)
+    }
+
+    @Test func firstSightSurvivesNewLists() {
+        var store = TargetsStore()
+        let timeless = snapshotFrame([record(without: ["updatedAt", "confirmedAt"])])
+        for minute in 0..<3 {
+            let now = base.addingTimeInterval(Double(minute) * 60)
+            _ = store.apply(try! decoder.frame(timeless) { _ in now }, serverNow: now)
+        }
+        #expect(store.targets["bad_001"]?.firstSeen == base)
+    }
+
+    @Test func survivesNoise() {
+        var random = Seeded(42), store = TargetsStore()
+        let samples = [snapshotFrame([record(), second]), frame("upsert", record()), frame("remove", ["id": "bad_001"])]
+        for _ in 0..<20000 {
+            var bytes = samples.randomElement(using: &random)!
+            for _ in 0..<Int.random(in: 1...6, using: &random) {
+                bytes[Int.random(in: 0..<bytes.count, using: &random)] = UInt8.random(in: 32...126, using: &random)
+            }
+            if let frame = read(bytes) { _ = store.apply(frame, serverNow: base) }
+        }
+        for target in store.targets.values {
+            let now = target.reckoned(at: base)
+            #expect(now.radiusKm.isFinite && now.opacity.isFinite && (now.position?.lat.isFinite ?? true))
+        }
+    }
+}
