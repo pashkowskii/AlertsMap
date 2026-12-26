@@ -18,15 +18,17 @@ actor DetailRenderer {
     init(painter: DetailPainter) { self.painter = painter }
 
     /// The display reads the picture from the same memory. An ordinary image would first be copied on the main thread.
-    func picture(_ request: DetailRequest) -> IOSurface? {
+    /// `names`: where the names of the places are in the picture, in points.
+    func picture(_ request: DetailRequest) -> (surface: IOSurface, names: [LabelLayout.Box])? {
         guard let surface = surface(Int(Double(request.width) * request.scale), Int(Double(request.height) * request.scale)) else { return nil }
-        painter.paint(request, names: request.hasLabels ? place(request) : [], into: surface)
+        let names = request.hasLabels ? place(request) : []
+        painter.paint(request, names: names, into: surface)
         cleaning?.cancel()
         cleaning = Task { [weak self] in
             try? await Task.sleep(for: .seconds(2))
             if !Task.isCancelled { await self?.releaseUnused() }
         }
-        return surface
+        return (surface, names.map(\.box))
     }
 
     /// While the map moves, two large pictures take turns. A map that rests needs only one.
