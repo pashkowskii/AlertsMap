@@ -278,6 +278,22 @@ private func home(_ id: RegionID, _ records: [[String: Any]]) -> HomeAlert? {
         #expect(start.title == "Kyiv: air raid alert")
     }
 
+    /// Whoever does not see the colours hears the level of every alert that has one.
+    @Test func levelIsSpoken() throws {
+        let snapshot = AlertsSnapshot(payload: try AlertsPayload(json: evening), catalog: catalog, now: eveningTime)
+        let levels = ["red level", "yellow level", "level not given"]
+        let rows = RowContent.make(AlertRow.rows(for: snapshot, home: kyiv, catalog: catalog), home: kyiv, catalog: catalog, now: eveningTime, l10n: english)
+        #expect(rows.contains { $0.look != .neutral } && rows.contains { $0.look == .neutral })
+        for row in rows + rows.flatMap(\.members) {
+            #expect(levels.contains(where: row.spoken(english).contains) == (row.look != .neutral), "\(row.spoken(english))")
+        }
+        let model = AlertsModel(map: testMap, home: kyiv, time: SyntheticAttack.time)
+        model.consume(AlertsReport(snapshot: snapshot, confirmedAt: .seconds(1000), confirmedWall: eveningTime, problem: nil))
+        let zaporizhzhia = try #require(catalog.oblast(named: "Запорізька область")).id
+        #expect(model.label(zaporizhzhia, isSpoken: true, now: eveningTime, l10n: english).contains(": yellow level, "))
+        #expect(!model.label(zaporizhzhia, now: eveningTime, l10n: english).contains("level"))
+    }
+
     @Test func englishListAndTargets() throws {
         let snapshot = AlertsSnapshot(payload: try AlertsPayload(json: evening), catalog: catalog, now: eveningTime)
         for row in RowContent.make(AlertRow.rows(for: snapshot, home: kyiv, catalog: catalog), home: kyiv, catalog: catalog, now: eveningTime, l10n: english) {

@@ -84,13 +84,15 @@ final class AlertsModel {
 extension AlertsModel {
     /// "Bila Tserkva Raion, Kyiv Oblast: drones, 12 min"
     /// `isShort`: without the names of the larger regions around it.
-    func label(_ region: RegionID, isShort: Bool = false, now: Date, l10n: L10n) -> String {
+    /// `isSpoken`: for VoiceOver, with the level that others see as a colour.
+    func label(_ region: RegionID, isShort: Bool = false, isSpoken: Bool = false, now: Date, l10n: L10n) -> String {
         let name = catalog.chain(of: region).prefix(isShort ? 1 : 3).map { l10n.title(catalog[$0]) }.joined(separator: ", ")
         guard isConfirmed, let snapshot = report.snapshot else { return l10n("\(name): status unknown") }
         if catalog[catalog.oblast(of: region)].isStanding { return l10n("\(name): occupied territory") }
         guard let alert = snapshot.state(of: region, catalog) else { return l10n("\(name): no alert") }
         let time = alert.since.map { ", " + l10n.duration(now.timeIntervalSince($0)) } ?? ""
-        let threat = l10n.lowercasedFirst(l10n.prefix(alert.threat)) + time
+        let level = isSpoken ? l10n.lowercasedFirst(l10n.level(alert.level, isStated: alert.isLevelStated)) + ", " : ""
+        let threat = level + l10n.lowercasedFirst(l10n.prefix(alert.threat)) + time
         return alert.isPart ? l10n("\(name): in a part of it, \(threat)") : "\(name): \(threat)"
     }
 

@@ -65,7 +65,7 @@ final class BigMapModel {
             choose(isSame ? [] : marker?.members ?? [])
         }
         map.describeMark = { [weak self] in self?.card(of: self?.marks.targets(of: $0) ?? [], heading: $0.heading)?.spoken ?? "" }
-        map.describeRegion = { [weak self] region in self.map { $0.alerts.label(region, now: $0.now, l10n: $0.l10n) } ?? "" }
+        map.describeRegion = { [weak self] region in self.map { $0.alerts.label(region, isSpoken: true, now: $0.now, l10n: $0.l10n) } ?? "" }
     }
 
     private func updateCovered() { map.covered = isColumnOpen ? Self.columnWidth + 16 : 0 }
