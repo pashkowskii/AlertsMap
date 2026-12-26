@@ -18,7 +18,7 @@ struct StatusCard: View {
                 Text(verbatim: content.place).fontWeight(.semibold)
                 if let meta = content.meta { Text(verbatim: meta).foregroundStyle(ink.opacity(isFilled ? 0.92 : 0.8)) }
             }
-            .font(.system(size: 13)).monospacedDigit().lineLimit(1)
+            .font(.system(size: 13)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.85)
             .frame(height: 18).padding(.trailing, openSettings == nil ? 0 : 32)
             HStack(spacing: 8) {
                 symbol

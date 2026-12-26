@@ -68,6 +68,20 @@ private let detail: DetailFile = {
         try await save(model(home: "м. Київ", language: .ukrainian, targets: 60), "map-folded", dark: false, size: CGSize(width: 1180, height: 768)) { $0.isColumnOpen = false }
     }
 
+    /// The longest names of raions with the longest ages, next to an alert in a part of my region.
+    @Test(arguments: Snapshots.looks) func longNames(dark: Bool, language: AppLanguage) async throws {
+        let records = [("Одеська", "Білгород-Дністровський район", 46.19, 30.34, "uav", 290.0), ("Хмельницька", "Кам’янець-Подільський район", 48.68, 26.58, "recon", 620)].flatMap { oblast, raion, lat, lon, type, oldest in
+            [20, oldest].map { age -> [String: Any] in
+                let time = SyntheticAttack.now.addingTimeInterval(-age).ISO8601Format()
+                return ["id": "SYNTHETIC-\(type)-\(age)", "type": type, "region": "\(oblast) область", "locality": raion, "lat": lat, "lon": lon, "updatedAt": time, "confirmedAt": time,
+                        "status": "active", "uncertaintyKm": 45, "positionQuality": "confirmed", "lifecycle": "tracking"]
+            }
+        }
+        let model = model(home: Snapshots.longOblast, language: language, targets: 0, json: try Snapshots.partAlert("yellow"))
+        try await save(model, (language == .english ? "en-" : "") + "map-long-names", dark: dark, size: CGSize(width: 1180, height: 768)) { $0.consume(SyntheticAttack.snapshot(of: records)) }
+        #expect(model.rows.map(\.members.count) == [2, 2])
+    }
+
     @Test func choiceFollowsTheData() async throws {
         let model = model(home: "м. Київ", language: .english, targets: 60)
         let snapshot = SyntheticAttack.snapshot(count: 60)

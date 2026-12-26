@@ -71,6 +71,39 @@ nonisolated let eveningTime = ServerDate.parse("2026-12-24T17:41:00Z")!
         }
     }
 
+    /// An alert in two raions of an oblast with a long name.
+    static let longOblast = "Дніпропетровська область"
+    static func partAlert(_ level: String?) throws -> Data {
+        try JSONSerialization.data(withJSONObject: ["alerts": ["Синельниківський район", "Криворізький район"].enumerated().map { index, raion in
+            var record: [String: Any] = ["id": index, "location_title": raion, "location_oblast": longOblast, "location_type": "raion", "started_at": "2026-12-24T06:29:00.000Z", "alert_type": "air_raid"]
+            record["alert_level"] = level
+            return record
+        }])
+    }
+
+    /// The level of such an alert is said in words in the panel, on the strip above the pages and on the narrower card of the large map.
+    @Test(arguments: looks) func part(dark: Bool, language: AppLanguage) async throws {
+        Self.language = language
+        let l10n = L10n(language), oblast = Self.longOblast
+        func panel(_ page: PanelPage) throws -> PanelView {
+            let (model, state) = model(try Self.partAlert("yellow"), home: oblast)
+            state.go(page)
+            return PanelView(model: model, targets: SyntheticAttack.model(count: 0), setup: Self.setup(home: oblast), shapes: testShapes, state: state)
+        }
+        try await save(panel(.map), "part", dark: dark)
+        try await save(panel(.settings), "page-settings-part", dark: dark, settle: .milliseconds(350))
+
+        let models = try ["yellow", "red", nil].map { model(try Self.partAlert($0), home: oblast).0 }
+        #expect(models.allSatisfy { if case .alert(let alert) = $0.status { alert.state.isPart } else { false } })
+        try await save(VStack(spacing: 14) {
+            ForEach(models.indices, id: \.self) { index in
+                let model = models[index]
+                StatusCard(content: StatusContent(model.status, home: model.home, catalog: model.catalog, now: eveningTime, l10n: l10n), isCompact: true).frame(width: BigMapModel.columnWidth)
+                StatusStrip(content: StripContent(model.status, home: model.home, catalog: model.catalog, now: eveningTime, l10n: l10n)) {}.frame(width: PanelView.width - 20)
+            }
+        }.environment(\.l10n, l10n), "part-levels", dark: dark)
+    }
+
     /// An invented attack: 60 reports on top of the invented alerts of one evening.
     @Test(arguments: looks) func attack(dark: Bool, language: AppLanguage) async throws {
         Self.language = language
@@ -194,6 +227,10 @@ enum SyntheticAttack {
             if i % 29 == 28 { record["areaOnly"] = true }
             return record
         }
+        return snapshot(of: records)
+    }
+
+    static func snapshot(of records: [[String: Any]]) -> TargetsSnapshot {
         let frame: [String: Any] = ["type": "snapshot", "ts": now.ISO8601Format(), "data": ["threats": records]]
         let data = try! JSONSerialization.data(withJSONObject: frame)
         var snapshot = TargetsSnapshot()
