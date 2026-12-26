@@ -13,7 +13,7 @@ All notable changes of this project are written here. The format follows [Keep a
 
 - The list of targets and the marks on the large map say “3 min ago” instead of “3 min”, which could be read as the time until the target arrives.
 - The time next to a mark on the large map no longer covers other marks, and covers the names of towns only when there is no free side.
-- Long names of regions are no longer cut off on the large map.
+- Long names of regions are no longer cut off on the large map and in the list of alerts.
 
 ## [1.0.1] – 2026-12-26
 
