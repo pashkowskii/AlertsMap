@@ -40,7 +40,7 @@ body:
     attributes:
       label: Version of Alerts Map
       description: Finder → Applications → Alerts Map → Get Info. If you built `main`, add the commit.
-      placeholder: "1.0.1"
+      placeholder: "1.0.2"
     validations:
       required: true
   - type: input
