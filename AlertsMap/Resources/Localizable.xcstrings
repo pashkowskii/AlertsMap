@@ -2225,6 +2225,16 @@
         }
       }
     },
+    "Level not given" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Рівень не вказано"
+          }
+        }
+      }
+    },
     "Level not given. Go to a shelter now" : {
       "localizations" : {
         "uk" : {
@@ -3201,6 +3211,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "червона тривога"
+          }
+        }
+      }
+    },
+    "Red level" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Червоний рівень"
           }
         }
       }
@@ -4311,6 +4331,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "жовта тривога"
+          }
+        }
+      }
+    },
+    "Yellow level" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Жовтий рівень"
           }
         }
       }

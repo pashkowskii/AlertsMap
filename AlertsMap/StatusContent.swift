@@ -32,6 +32,7 @@ struct StatusContent: Equatable {
                 case .raion: l10n("Alert in part of the raion")
                 default: l10n("Alert in part of the oblast")
                 }
+                instruction = l10n.level(state.level, isStated: state.isLevelStated)
                 detail = "\(l10n.prefix(state.threat)): \(l10n.parts(places, catalog))"
             } else {
                 headline = l10n.headline(state.threat)

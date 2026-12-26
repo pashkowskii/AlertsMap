@@ -30,7 +30,8 @@ struct StripContent: Equatable {
             icon = state.threat.icon
             let timed = place + (state.since.map { ", \(l10n.duration(now.timeIntervalSince($0)))" } ?? "")
             if state.isPart {
-                lines = [timed, place]
+                let level = l10n.level(state.level, isStated: state.isLevelStated)
+                lines = ["\(timed). \(level)"] + placed(level)
             } else if state.level == .yellow {
                 lines = ["\(timed). \(l10n("Be ready to go to a shelter"))"] + placed(l10n("Be ready to go to a shelter"))
             } else {
