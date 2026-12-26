@@ -96,6 +96,9 @@ private let detail: DetailFile = {
             for row in model.rows + model.withoutPoint {
                 let numbers = row.spoken.components(separatedBy: language == .english ? " km" : " км").count - 1
                 #expect(numbers <= 1, "\(row.spoken)")
+                // A bare number of minutes would read like the time until the target arrives.
+                let ends = language == .english ? [" ago", "just now", "time unknown"] : [" тому", "щойно", "час невідомий"]
+                #expect(ends.contains(where: row.spoken.hasSuffix), "\(row.spoken)")
                 if language == .english { #expect(!row.spoken.unicodeScalars.contains { (0x400...0x52F).contains($0.value) }, "\(row.spoken)") }
             }
         }

@@ -8,6 +8,10 @@ All notable changes of this project are written here. The format follows [Keep a
 
 - An alert in a part of your region says its level in words: in the notification, in the panel and in the menu bar. Before, a yellow and a red one had the same text.
 
+### Maps
+
+- The list of targets and the marks on the large map say “3 min ago” instead of “3 min”, which could be read as the time until the target arrives.
+
 ## [1.0.1] – 2026-12-26
 
 ### Interface

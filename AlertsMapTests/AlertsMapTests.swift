@@ -98,6 +98,17 @@ private func home(_ id: RegionID, _ records: [[String: Any]]) -> HomeAlert? {
         }
     }
 
+    @Test func ageLooksBack() {
+        let ages: [([TimeInterval], String?, String?)] = [
+            ([], nil, nil), ([0, 59], "щойно", "just now"), ([185], "3 хв тому", "3 min ago"), ([200, 185], "3 хв тому", "3 min ago"),
+            ([20, 250], "до 4 хв тому", "up to 4 min ago"), ([730, 300], "5–12 хв тому", "5–12 min ago"),
+        ]
+        for (seconds, inUkrainian, inEnglish) in ages {
+            #expect(ukrainian.age(seconds) == inUkrainian)
+            #expect(english.age(seconds) == inEnglish)
+        }
+    }
+
     @Test func countsMarksNotAircraft() {
         let model = SyntheticAttack.model(count: 60)
         let sum = TargetsLegend.counts(model.layout).reduce(0) { $0 + $1.count }

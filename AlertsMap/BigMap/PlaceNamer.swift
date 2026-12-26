@@ -94,17 +94,8 @@ struct TargetRow: Equatable, Identifiable {
         let title = targets.count > 1 ? l10n.count(targets.count, TargetFamily(kind)) : first.count.map { l10n("\(l10n.title(first.kind)), a group of \($0)") } ?? l10n.title(kind)
         let error = targets.compactMap { target in target.reckoned(at: serverNow).position == nil ? nil : target.reckoned(at: serverNow).radiusKm }.max()
         detail = error.map { l10n("\(title), ±\(l10n.rounded($0)) km") } ?? title
-        age = l10n.age(of: targets, serverNow: serverNow) ?? "–"
+        age = l10n.age(of: targets, serverNow: serverNow) ?? l10n("time unknown")
     }
 
     var spoken: String { [place, detail, age].joined(separator: ", ") }
-}
-
-nonisolated extension L10n {
-    /// "4–7 min". nil if no report has a time.
-    func age(of targets: [Target], serverNow: Date) -> String? {
-        let ages = targets.filter { $0.reportedAt != nil }.map { $0.age(at: serverNow) }
-        guard let newest = ages.min(), let oldest = ages.max() else { return nil }
-        return oldest < 60 ? self("<1 min") : range(newest, oldest)
-    }
 }
