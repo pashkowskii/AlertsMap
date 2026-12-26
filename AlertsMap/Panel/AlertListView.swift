@@ -66,7 +66,7 @@ private struct RowView: View {
                     if row.isHome { HomeDot() }
                 }
                 .frame(height: 18)
-                Text(verbatim: row.subtitle).font(.system(size: 12)).foregroundStyle(Color(Palette.dim)).frame(height: 16)
+                Text(verbatim: row.subtitle).font(.system(size: 12)).foregroundStyle(Color(Palette.dim)).minimumScaleFactor(0.85).frame(height: 16)
             }
             .lineLimit(1)
             Spacer(minLength: 8)
