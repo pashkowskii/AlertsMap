@@ -160,7 +160,7 @@ private struct RowView: View {
                 VStack(alignment: .leading, spacing: 1) {
                     // The age is next to the place, so the line below has room for the whole error.
                     HStack(alignment: .firstTextBaseline, spacing: 8) {
-                        Text(verbatim: row.place).font(.system(size: 13, weight: .semibold)).foregroundStyle(Color(Palette.ink))
+                        Text(verbatim: row.place).font(.system(size: 13, weight: .semibold)).foregroundStyle(Color(Palette.ink)).minimumScaleFactor(0.85)
                         Spacer(minLength: 0)
                         Text(verbatim: row.age).font(.system(size: 12)).monospacedDigit().foregroundStyle(Color(Palette.dim)).fixedSize()
                     }
