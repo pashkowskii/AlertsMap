@@ -81,7 +81,7 @@ private struct RowView: View {
         .padding(.horizontal, 10)
         .frame(height: AlertListView.rowHeight)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel([row.title, row.isHome ? l10n("my region") : nil, row.subtitle, row.trailing.map { l10n("lasts \($0)") }].compactMap(\.self).joined(separator: ", "))
+        .accessibilityLabel(row.spoken(l10n))
         .accessibilityValue(isExpanded.map { $0 ? l10n("Expanded") : l10n("Collapsed") } ?? "")
     }
 
@@ -95,6 +95,7 @@ private struct RowView: View {
 
 private struct MemberView: View {
     let row: RowContent
+    @Environment(\.l10n) private var l10n
 
     var body: some View {
         HStack(spacing: 6) {
@@ -109,6 +110,7 @@ private struct MemberView: View {
         .lineLimit(1)
         .padding(.leading, 54).padding(.trailing, 10)
         .frame(height: AlertListView.memberHeight)
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(row.spoken(l10n))
     }
 }

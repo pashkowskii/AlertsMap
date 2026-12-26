@@ -11,12 +11,19 @@ struct RowContent: Equatable, Identifiable {
     var title: String
     var subtitle: String
     var trailing: String?
+    /// What the colour of the icon says, for VoiceOver.
+    var level: String?
     var isHome = false
     /// The subtitle only says that the whole oblast is meant.
     var isWhole = false
     /// The places to highlight on the map.
     var regions: Set<RegionID> = []
     var members: [RowContent] = []
+
+    /// The whole row for VoiceOver.
+    func spoken(_ l10n: L10n) -> String {
+        [title, isHome ? l10n("my region") : nil, level.map(l10n.lowercasedFirst), subtitle, trailing.map { l10n("lasts \($0)") }].compactMap(\.self).joined(separator: ", ")
+    }
 
     static func make(_ rows: [AlertRow], home: RegionID?, catalog: RegionCatalog, now: Date, l10n: L10n) -> [RowContent] {
         rows.map { make($0, home: home, catalog: catalog, now: now, l10n: l10n) }
@@ -37,6 +44,7 @@ struct RowContent: Equatable, Identifiable {
                 title: "\(l10n.prefix(threat)): \(hasKyiv ? l10n("Kyiv and \(others.count) oblasts") : l10n.oblasts(others.count))",
                 subtitle: l10n.listed(others.map { l10n.shortName(catalog[$0.region]) }),
                 trailing: ages.isEmpty ? nil : l10n.range(ages.min()!, ages.max()!),
+                level: l10n.level(level, isStated: members.contains(where: \.state.isLevelStated)),
                 isHome: content.contains(where: \.isHome), regions: Set(members.map(\.region)), members: content
             )
 
@@ -60,7 +68,8 @@ struct RowContent: Equatable, Identifiable {
                 id: row.id, look: alert.isForeign ? .neutral : alert.level == .red ? .red : .amber, icon: (alert.threats.first ?? .unspecified).icon,
                 title: l10n.names == .ukrainian ? alert.placeName : Latin.name(alert.placeName),
                 subtitle: alert.isForeign ? l10n("Outside Ukraine") : l10n("Place not found on the map"),
-                trailing: alert.startedAt.map { l10n.duration(now.timeIntervalSince($0)) }
+                trailing: alert.startedAt.map { l10n.duration(now.timeIntervalSince($0)) },
+                level: alert.isForeign ? nil : l10n.level(alert.level, isStated: alert.isLevelStated)
             )
         }
     }
@@ -74,6 +83,7 @@ struct RowContent: Equatable, Identifiable {
         return RowContent(
             id: "oblast\(row.region.index)", look: state.level == .red ? .red : .amber, icon: state.threat.icon,
             title: l10n.title(region), subtitle: subtitle, trailing: state.since.map { l10n.duration(now.timeIntervalSince($0)) },
+            level: l10n.level(state.level, isStated: state.isLevelStated),
             isHome: home.map { catalog.oblast(of: $0) == row.region } ?? false, isWhole: !state.isPart && region.uid != 31, regions: [row.region]
         )
     }

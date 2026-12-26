@@ -174,6 +174,7 @@ private struct AreaCapsule: View {
             .overlay(Capsule().strokeBorder(Color(Palette.border), lineWidth: state == nil ? 1 : 0)).contentShape(.capsule)
         }
         .buttonStyle(.plain).shadow(color: .black.opacity(0.2), radius: 5, y: 2).help(model.l10n("Show the whole area"))
+            .accessibilityLabel(alerts.label(region, isShort: true, isSpoken: true, now: model.now, l10n: model.l10n))
     }
 }
 
