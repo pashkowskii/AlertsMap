@@ -63,6 +63,11 @@ nonisolated extension L10n {
         }
     }
 
+    /// The colour of an alert in words. Yellow is always stated, a level that is missing counts as red.
+    func level(_ level: AlertLevel, isStated: Bool) -> String {
+        level == .yellow ? self("Yellow level") : isStated ? self("Red level") : self("Level not given")
+    }
+
     /// One word before a list of places.
     func prefix(_ threat: AlertThreat) -> String {
         switch threat {

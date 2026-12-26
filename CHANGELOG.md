@@ -2,6 +2,12 @@
 
 All notable changes of this project are written here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Alerts
+
+- An alert in a part of your region says its level in words: in the notification, in the panel and in the menu bar. Before, a yellow and a red one had the same text.
+
 ## [1.0.1] – 2026-12-26
 
 ### Interface

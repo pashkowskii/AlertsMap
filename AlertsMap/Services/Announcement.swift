@@ -44,7 +44,9 @@ struct Announcement: Equatable {
             title = catalog[alert.home].level == .raion ? l10n("Alert in part of the raion") : l10n("Alert in part of the oblast")
             var parts = ""
             if case .part(let places) = alert.state.coverage { parts = ": \(l10n.parts(places, catalog, limit: 80))" }
-            body = "\(place(alert)), \(l10n.lowercasedFirst(l10n.prefix(alert.state.threat)))\(parts)."
+            // The level is first, so a long list of places cannot cut it off. Like the sound, it follows the recent alerts.
+            let level = l10n.level(alert.state.recentLevel ?? alert.state.level, isStated: alert.state.isLevelStated)
+            body = "\(level). \(place(alert)), \(l10n.lowercasedFirst(l10n.prefix(alert.state.threat)))\(parts)."
             sound = .part
         case .ended(let alert):
             title = l10n("\(place(alert)): alert ended")

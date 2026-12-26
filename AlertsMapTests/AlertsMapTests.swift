@@ -51,8 +51,28 @@ private func home(_ id: RegionID, _ records: [[String: Any]]) -> HomeAlert? {
         red.state.coverage = .part(Array(catalog.regions.filter { $0.parent == zaporizhzhia }.map(\.id).prefix(1)))
         let part = Announcement(.partStarted(red), catalog: catalog, now: eveningTime, l10n: ukrainian)
         #expect(part.title == "Тривога в частині області")
-        #expect(part.body.hasPrefix("Запорізька область, дрони: "))
+        #expect(part.body.hasPrefix("Жовтий рівень. Запорізька область, дрони: "))
         #expect(part.sound == .part)
+    }
+
+    /// The title is the same for both levels, so a part that turns from yellow to red must say it in words.
+    @Test func partSaysItsLevel() throws {
+        var alert = try #require(home(kyivOblast, [LanguageTests.record(catalog[kyivOblast])]))
+        alert.state.coverage = .part(Array(catalog.children(of: kyivOblast).prefix(1)))
+        for (level, isStated, words) in [(AlertLevel.yellow, true, ("Жовтий рівень", "Yellow level")), (.red, true, ("Червоний рівень", "Red level")), (.red, false, ("Рівень не вказано", "Level not given"))] {
+            (alert.state.level, alert.state.recentLevel, alert.state.isLevelStated) = (level, level, isStated)
+            for (l10n, word) in [(ukrainian, words.0), (english, words.1)] {
+                #expect(Announcement(.partStarted(alert), catalog: catalog, now: eveningTime, l10n: l10n).body.hasPrefix("\(word). "))
+                let card = StatusContent(.alert(alert), home: kyivOblast, catalog: catalog, now: eveningTime, l10n: l10n)
+                #expect(card.instruction == word)
+                #expect(card.spoken.contains(word))
+                let strip = StripContent(.alert(alert), home: kyivOblast, catalog: catalog, now: eveningTime, l10n: l10n)
+                #expect(strip.lines.allSatisfy { $0.hasSuffix(word) })
+            }
+        }
+        // A red alert of many weeks is not the news, the new yellow one is.
+        (alert.state.level, alert.state.recentLevel, alert.state.isLevelStated) = (.red, .yellow, true)
+        #expect(Announcement(.partStarted(alert), catalog: catalog, now: eveningTime, l10n: english).body.hasPrefix("Yellow level. "))
     }
 
     /// A lost connection must never sound like an alert or like its end.
@@ -175,7 +195,7 @@ private func home(_ id: RegionID, _ records: [[String: Any]]) -> HomeAlert? {
         }
         var strings: [String: Entry]
     }
-    private static func record(_ oblast: Region) -> [String: Any] {
+    fileprivate static func record(_ oblast: Region) -> [String: Any] {
         ["id": 1, "location_title": oblast.name, "location_oblast": oblast.name, "location_type": "oblast", "location_uid": String(oblast.uid ?? 0),
          "started_at": "2026-12-24T17:00:00.000Z", "alert_type": "air_raid", "alert_level": "red"]
     }
