@@ -72,6 +72,19 @@ nonisolated extension L10n {
         }
     }
 
+    /// When the targets were reported: "just now", "3 min ago", "4–7 min ago". nil if no report has a time.
+    /// It always looks back: next to a target a bare "3 min" reads like the time until it arrives.
+    func age(of targets: [Target], serverNow: Date) -> String? {
+        age(targets.filter { $0.reportedAt != nil }.map { $0.age(at: serverNow) })
+    }
+
+    func age(_ seconds: [TimeInterval]) -> String? {
+        guard let newest = seconds.min().map({ Int($0 / 60) }), let oldest = seconds.max().map({ Int($0 / 60) }) else { return nil }
+        if oldest == 0 { return self("just now") }
+        if newest == oldest { return self("\(oldest) min ago") }
+        return newest == 0 ? self("up to \(oldest) min ago") : self("\(newest)–\(oldest) min ago")
+    }
+
     /// The line under the map. The first sentence is a duty: people must not trust the marks more than the siren.
     func note(_ link: TargetsSnapshot.Link, isEmpty: Bool, isTruncated: Bool, isPartlyUnreadable: Bool, confirmedAt: Date?) -> String {
         switch link {
@@ -102,9 +115,7 @@ struct TargetCardContent: Equatable {
 
     init?(heading: Double?, targets: [Target], serverNow: Date, l10n: L10n) {
         guard let first = targets.first else { return nil }
-        let ages = targets.map { $0.age(at: serverNow) }, isKnown = targets.contains { $0.reportedAt != nil }
         let radius = targets.map { $0.reckoned(at: serverNow).radiusKm }.max() ?? first.uncertaintyKm
-        let (newest, oldest) = (Int((ages.min() ?? 0) / 60), Int((ages.max() ?? 0) / 60))
 
         if targets.count == 1 {
             title = first.count.map { l10n("\(l10n.title(first.kind)), a group of \($0)") } ?? l10n.title(first.kind)
@@ -114,10 +125,8 @@ struct TargetCardContent: Equatable {
             let oblasts = Dictionary(grouping: targets.compactMap(\.place.oblast), by: \.id).values.max { ($0.count, $1[0].id) < ($1.count, $0[0].id) }
             place = oblasts?.first.map { l10n.title($0) } ?? l10n("Place not given")
         }
-        let reported = !isKnown ? l10n("time unknown") : oldest == 0 ? l10n("just now") : newest == oldest ? l10n("\(oldest) min ago")
-            : newest == 0 ? l10n("up to \(oldest) min ago") : l10n("\(newest)–\(oldest) min ago")
         rows = [
-            Row(name: l10n("Reported"), value: reported),
+            Row(name: l10n("Reported"), value: l10n.age(of: targets, serverNow: serverNow) ?? l10n("time unknown")),
             Row(name: l10n("Accuracy"), value: l10n("about \(l10n.rounded(radius)) km")),
             Row(name: l10n("Course"), value: heading.map(l10n.course) ?? (targets.count > 1 && targets.contains { $0.heading != nil } ? l10n("various") : l10n("unknown"))),
         ]

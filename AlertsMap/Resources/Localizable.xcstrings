@@ -853,16 +853,6 @@
         }
       }
     },
-    "<1 min" : {
-      "localizations" : {
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "<1 хв"
-          }
-        }
-      }
-    },
     "A red alert will look like this" : {
       "localizations" : {
         "uk" : {

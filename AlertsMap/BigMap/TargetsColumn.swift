@@ -158,12 +158,15 @@ private struct RowView: View {
             HStack(spacing: 11) {
                 MiniMark(kind: row.kind, size: 20).rotationEffect(.degrees(row.heading ?? 0))
                 VStack(alignment: .leading, spacing: 1) {
-                    Text(verbatim: row.place).font(.system(size: 13, weight: .semibold)).foregroundStyle(Color(Palette.ink))
+                    // The age is next to the place, so the line below has room for the whole error.
+                    HStack(alignment: .firstTextBaseline, spacing: 8) {
+                        Text(verbatim: row.place).font(.system(size: 13, weight: .semibold)).foregroundStyle(Color(Palette.ink))
+                        Spacer(minLength: 0)
+                        Text(verbatim: row.age).font(.system(size: 12)).monospacedDigit().foregroundStyle(Color(Palette.dim)).fixedSize()
+                    }
                     Text(verbatim: row.detail).font(.system(size: 12)).foregroundStyle(Color(Palette.dim))
                 }
                 .lineLimit(1)
-                Spacer(minLength: 4)
-                Text(verbatim: row.age).font(.system(size: 12)).monospacedDigit().foregroundStyle(Color(Palette.dim))
             }
             .padding(.horizontal, 10).frame(height: 46)
             .background(isHovered ? Color(Palette.tile) : .clear, in: .rect(cornerRadius: 10)).contentShape(.rect)
