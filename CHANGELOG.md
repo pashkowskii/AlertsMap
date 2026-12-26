@@ -2,7 +2,7 @@
 
 All notable changes of this project are written here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.0.2] – 2026-12-26
 
 ### Alerts
 
@@ -55,5 +55,6 @@ The first public version.
 - `install.sh` builds, signs and installs the app, with an "Apple Development" certificate or with its own one. It checks macOS, Xcode, the free space and the rights before it changes anything. If an update fails, the old version stays.
 - A step by step guide for people who have never used Terminal.
 
+[1.0.2]: https://github.com/pashkowskii/AlertsMap/releases/tag/v1.0.2
 [1.0.1]: https://github.com/pashkowskii/AlertsMap/releases/tag/v1.0.1
 [1.0.0]: https://github.com/pashkowskii/AlertsMap/releases/tag/v1.0.0
