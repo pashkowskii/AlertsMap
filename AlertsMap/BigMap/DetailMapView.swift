@@ -247,8 +247,8 @@ final class DetailMapView: NSView {
         }
     }
 
-    private func show(_ surface: IOSurface?, _ request: DetailRequest, isOverview: Bool) {
-        guard let surface else { return }
+    private func show(_ new: (surface: IOSurface, names: [LabelLayout.Box])?, _ request: DetailRequest, isOverview: Bool) {
+        guard let (surface, names) = new else { return }
         let layer = isOverview ? overview : picture
         if fades, !isOverview, isAnimated || flight == nil, shown != nil, window?.isVisible == true {
             let fade = CABasicAnimation(keyPath: "contents")
@@ -262,6 +262,9 @@ final class DetailMapView: NSView {
         CATransaction.commit()
         if isOverview { shownOverview = request } else { shown = request }
         place()
+        guard !isOverview else { return }
+        let units = request.unitsPerPoint
+        marks.names = names.map { .init(x: request.origin.x + $0.x * units, y: request.origin.y + $0.y * units, width: $0.width * units, height: $0.height * units) }
     }
 
     var hasPicture: Bool { shownOverview != nil }

@@ -77,7 +77,7 @@ final class MarkerPainter {
         if let heading, !marker.isStale {
             // Zero is north, and the angle grows clockwise.
             let angle = heading * .pi / 180, direction = CGVector(dx: sin(angle), dy: cos(angle))
-            let distance = edge(half, direction) + 5.6
+            let distance = Self.edge(half, direction) + 5.6
             context.saveGState()
             context.translateBy(x: direction.dx * distance, y: direction.dy * distance)
             context.rotate(by: -angle)
@@ -127,8 +127,16 @@ final class MarkerPainter {
         context.restoreGState()
     }
 
+    /// Where the pointer is, from the middle of the mark. Here y grows downwards.
+    static func pointer(of marker: Marker) -> CGRect? {
+        guard let heading = marker.heading, !marker.isSilhouette, !marker.isStale else { return nil }
+        let angle = heading * .pi / 180, direction = CGVector(dx: sin(angle), dy: cos(angle))
+        let distance = edge(CGSize(width: marker.halfSize.width, height: marker.halfSize.height), direction) + 5.6
+        return CGRect(x: direction.dx * distance, y: -direction.dy * distance, width: 0, height: 0).insetBy(dx: -4, dy: -4)
+    }
+
     /// From the middle of a capsule to its edge in this direction.
-    private func edge(_ half: CGSize, _ direction: CGVector) -> CGFloat {
+    private static func edge(_ half: CGSize, _ direction: CGVector) -> CGFloat {
         let straight = half.width - half.height
         var low: CGFloat = 0, high = half.width
         for _ in 0..<12 {

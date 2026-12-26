@@ -127,6 +127,32 @@ private func at(_ lat: Double, _ lon: Double) -> MapPoint { map.geometry.project
     }
 }
 
+@Suite struct CaptionLayoutTests {
+    private let mark = LabelLayout.Box(x: 100, y: 100, width: 20, height: 20)
+    private func place(marks: [LabelLayout.Box] = [], names: [LabelLayout.Box] = []) -> LabelLayout.Box {
+        var layout = CaptionLayout(marks: [mark] + marks, names: names)
+        return layout.place(around: mark, width: 60, height: 16, gap: 4)
+    }
+
+    @Test func belowUnlessSomethingIsThere() {
+        let below = LabelLayout.Box(x: 80, y: 124, width: 60, height: 16), above = LabelLayout.Box(x: 80, y: 80, width: 60, height: 16)
+        let right = LabelLayout.Box(x: 124, y: 102, width: 60, height: 16), left = LabelLayout.Box(x: 36, y: 102, width: 60, height: 16)
+        #expect(place() == below)
+        #expect(place(names: [below]) == above)
+        #expect(place(marks: [below], names: [above]) == right)
+        #expect(place(marks: [below, above, right]) == left)
+        // Without a free side a name is covered, not a mark.
+        #expect(place(marks: [below, right, left], names: [above]) == above)
+    }
+
+    @Test func captionsDoNotCoverEachOther() {
+        let other = LabelLayout.Box(x: 135, y: 95, width: 20, height: 20)
+        var layout = CaptionLayout(marks: [mark, other], names: [])
+        let boxes = [mark, other].map { layout.place(around: $0, width: 60, height: 16, gap: 4) } + [mark, other]
+        for (index, box) in boxes.enumerated() { for other in boxes.dropFirst(index + 1) { #expect(!box.overlaps(other, room: 0)) } }
+    }
+}
+
 @Suite struct LabelLayoutTests {
     @Test func namesDoNotOverlap() {
         var layout = LabelLayout(), boxes: [LabelLayout.Box] = []

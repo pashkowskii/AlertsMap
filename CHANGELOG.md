@@ -12,6 +12,7 @@ All notable changes of this project are written here. The format follows [Keep a
 ### Maps
 
 - The list of targets and the marks on the large map say “3 min ago” instead of “3 min”, which could be read as the time until the target arrives.
+- The time next to a mark on the large map no longer covers other marks, and covers the names of towns only when there is no free side.
 
 ## [1.0.1] – 2026-12-26
 

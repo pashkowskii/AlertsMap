@@ -51,6 +51,8 @@ final class MarkLayers {
     private var scene = MarkScene()
     private(set) var placement: MarkPlacement
     private var homePoint: MapPoint?
+    /// The names on the map below, in its units. The captions keep away from them.
+    var names: [LabelLayout.Box] = [] { didSet { if names != oldValue { Self.still { placeCaptions() } } } }
 
     init(in root: CALayer, placement: MarkPlacement) {
         self.placement = placement
@@ -93,6 +95,7 @@ final class MarkLayers {
     /// The map has moved under the marks.
     func move(to placement: MarkPlacement) {
         guard placement != self.placement else { return }
+        let isZoomed = placement.pointsPerUnit != self.placement.pointsPerUnit
         let isRescaled = placement.markScale != self.placement.markScale || placement.backingScale != self.placement.backingScale
         self.placement = placement
         Self.still {
@@ -102,6 +105,7 @@ final class MarkLayers {
                     mark.removeAnimation(forKey: "slide")
                     mark.position = snapped(placement.point(marker.center))
                 }
+                if isZoomed { placeCaptions() }
             }
             drawShapes()
             placeHome()
@@ -138,7 +142,7 @@ final class MarkLayers {
                 markLayers[marker.id] = mark
                 return mark
             }()
-            let markScale = placement.markScale * (isChosen && !scene.dimsOthers ? 1.25 : 1)
+            let markScale = scale(of: marker)
             let side = MarkerPainter.side(marker) * markScale, center = snapped(placement.point(marker.center)), from = mark.position
             mark.bounds.size = CGSize(width: side, height: side)
             mark.contentsScale = placement.backingScale
@@ -148,7 +152,7 @@ final class MarkLayers {
             mark.zPosition = isChosen ? 2 : marker.kind.isFast ? 1 : marker.count > 1 ? 0.5 : 0
             let isOther = scene.dimsOthers && scene.chosen != nil && !isChosen
             mark.opacity = Float(marker.opacity * scene.opacity * (isOther ? 0.28 : 1))
-            setCaption(scene.captions[marker.id], of: mark, at: side / 2 + (marker.halfSize.height + 4) * markScale)
+            setCaption(scene.captions[marker.id], of: mark)
 
             guard isAnimated else { mark.removeAllAnimations(); continue }
             if isNew {
@@ -171,9 +175,12 @@ final class MarkLayers {
             mark.opacity = 0
             run(fade, on: mark) { mark.removeFromSuperlayer() }
         }
+        placeCaptions()
     }
 
-    private func setCaption(_ text: String?, of mark: CALayer, at y: CGFloat) {
+    private func scale(of marker: Marker) -> Double { placement.markScale * (marker.id == scene.chosen && !scene.dimsOthers ? 1.25 : 1) }
+
+    private func setCaption(_ text: String?, of mark: CALayer) {
         guard let text else { mark.sublayers = nil; return }
         let caption = mark.sublayers?.first ?? {
             let caption = CALayer()
@@ -185,8 +192,39 @@ final class MarkLayers {
         captions[text] = image
         caption.contents = image.layerContents(forContentsScale: placement.backingScale)
         caption.contentsScale = placement.backingScale
-        let left = snapped(CGPoint(x: (mark.bounds.width - image.size.width) / 2, y: y))
-        caption.frame = CGRect(origin: left, size: image.size)
+        caption.bounds.size = image.size
+    }
+
+    /// A caption is wider than its mark, so it goes where it does not cover another mark or a name.
+    private func placeCaptions() {
+        guard !scene.captions.isEmpty else { return }
+        func box(_ rect: CGRect) -> LabelLayout.Box { .init(x: rect.minX, y: rect.minY, width: rect.width, height: rect.height) }
+        // The marks on top choose first.
+        let all = scene.layout.markers.compactMap { marker in markLayers[marker.id].map { (marker: marker, layer: $0, body: body(of: marker)) } }
+            .sorted { ($1.layer.zPosition, $0.marker.id) < ($0.layer.zPosition, $1.marker.id) }
+        var taken = all.map { box($0.body) }
+        for one in all {
+            guard let pointer = MarkerPainter.pointer(of: one.marker) else { continue }
+            let scale = scale(of: one.marker)
+            taken.append(box(pointer.applying(CGAffineTransform(scaleX: scale, y: scale)).offsetBy(dx: one.body.midX, dy: one.body.midY)))
+        }
+        let names = names.map { name in
+            let corner = placement.point(MapPoint(x: name.x, y: name.y))
+            return LabelLayout.Box(x: corner.x, y: corner.y, width: name.width * placement.pointsPerUnit, height: name.height * placement.pointsPerUnit)
+        }
+        var layout = CaptionLayout(marks: taken, names: names)
+        for one in all {
+            guard let caption = one.layer.sublayers?.first else { continue }
+            let size = caption.bounds.size, place = layout.place(around: box(one.body), width: size.width, height: size.height, gap: 4 * scale(of: one.marker))
+            let corner = CGPoint(x: place.x - one.body.midX + one.layer.bounds.midX, y: place.y - one.body.midY + one.layer.bounds.midY)
+            caption.frame = CGRect(origin: snapped(corner), size: size)
+        }
+    }
+
+    /// The mark in the view, without its pointer.
+    private func body(of marker: Marker) -> CGRect {
+        let center = snapped(placement.point(marker.center)), scale = scale(of: marker)
+        return CGRect(origin: center, size: .zero).insetBy(dx: -marker.halfSize.width * scale, dy: -marker.halfSize.height * scale)
     }
 
     private static func captionImage(_ text: String) -> NSImage {
